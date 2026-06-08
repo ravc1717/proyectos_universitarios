@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Nosotros - Tecnova</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Roboto', sans-serif;
+            background: #0a0f1c;
+            color: white;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 60px;
+            background: rgba(0,0,0,0.6);
+        }
+
+        header h1 {
+            font-family: 'Orbitron', sans-serif;
+            color: #00d4ff;
+        }
+
+        nav a {
+            margin: 0 15px;
+            text-decoration: none;
+            color: white;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #00d4ff;
+        }
+
+        .container {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .container h2 {
+            font-size: 2.5em;
+        }
+
+        .container p {
+            color: #ccc;
+            max-width: 700px;
+            margin: auto;
+        }
+
+        .about {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            padding: 40px;
+            flex-wrap: wrap;
+        }
+
+        .box {
+            background: rgba(255,255,255,0.05);
+            padding: 30px;
+            border-radius: 15px;
+            width: 300px;
+            transition: 0.3s;
+            border: 1px solid rgba(0,212,255,0.2);
+        }
+
+        .box:hover {
+            transform: translateY(-10px);
+            background: rgba(0,212,255,0.2);
+        }
+
+        .box h3 {
+            color: #00d4ff;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: rgba(0,0,0,0.5);
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Tecnova</h1>
+    <nav>
+        <a th:href="@{/}">Inicio</a>
+        <a th:href="@{/servicios}">Servicios</a>
+        <a th:href="@{/nosotros}">Nosotros</a>
+        <a th:href="@{/contacto}">Contacto</a>
+    </nav>
+</header>
+
+<div class="container">
+    <h2>Sobre Nosotros</h2>
+    <p>
+        En Tecnova Solutions somos una empresa dedicada a la innovación tecnológica.
+        Nuestro objetivo es ayudar a empresas a crecer mediante soluciones digitales modernas,
+        seguras y eficientes.
+    </p>
+</div>
+
+<section class="about">
+
+    <div class="box">
+        <h3>Misión</h3>
+        <p>Desarrollar soluciones tecnológicas que impulsen el crecimiento empresarial mediante innovación y calidad.</p>
+    </div>
+
+    <div class="box">
+        <h3>Visión</h3>
+        <p>Ser líderes en tecnología a nivel regional, destacando por nuestro compromiso y excelencia.</p>
+    </div>
+
+    <div class="box">
+        <h3>Valores</h3>
+        <p>Innovación, responsabilidad, trabajo en equipo y compromiso con nuestros clientes.</p>
+    </div>
+
+</section>
+
+<footer>
+    &copy; 2026 Tecnova Solutions | Sobre Nosotros
+</footer>
+
+</body>
+</html>

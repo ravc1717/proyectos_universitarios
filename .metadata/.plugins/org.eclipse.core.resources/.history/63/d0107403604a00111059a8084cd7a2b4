@@ -1,0 +1,61 @@
+package com.vistamar.hotelvistamar.service;
+
+import com.vistamar.hotelvistamar.model.Usuario;
+import com.vistamar.hotelvistamar.repository.UsuarioRepository;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.*;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+@ExtendWith(MockitoExtension.class)
+class IUsuarioServiceTest {
+
+    @Mock
+    private UsuarioRepository usuarioRepository;
+
+    @InjectMocks
+    private UsuarioService usuarioService;
+
+    @Test
+    void testGuardarUsuario() {
+
+        Usuario usuario = new Usuario("admin", "1234", "ADMIN");
+
+        when(usuarioRepository.save(any(Usuario.class))).thenReturn(usuario);
+
+        Usuario resultado = usuarioService.guardar(usuario);
+
+        assertNotNull(resultado);
+        assertEquals("admin", resultado.getUsername());
+
+        verify(usuarioRepository).save(any(Usuario.class));
+    }
+
+    @Test
+    void testListarUsuarios() {
+
+        when(usuarioRepository.findAll()).thenReturn(List.of(new Usuario()));
+
+        List<Usuario> lista = usuarioService.listar();
+
+        assertNotNull(lista);
+        assertEquals(1, lista.size());
+
+        verify(usuarioRepository).findAll();
+    }
+
+    @Test
+    void testEliminarUsuario() {
+
+        Long id = 1L;
+
+        usuarioService.eliminar(id);
+
+        verify(usuarioRepository).deleteById(id);
+    }
+}

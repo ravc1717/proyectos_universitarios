@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Centro de Control Tecnova</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Orbitron', sans-serif;
+            background: radial-gradient(circle at center, #0a0f1c, #000);
+            color: #00d4ff;
+            overflow-x: hidden;
+        }
+
+        /* FONDO TIPO INDUSTRIAL */
+        body::before {
+            content: "";
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background-image: linear-gradient(#00d4ff22 1px, transparent 1px),
+                              linear-gradient(90deg, #00d4ff22 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: moveGrid 10s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes moveGrid {
+            from { transform: translateY(0); }
+            to { transform: translateY(50px); }
+        }
+
+        h1 {
+            text-align: center;
+            margin: 30px;
+            text-shadow: 0 0 20px #00d4ff;
+        }
+
+        .subtitulo {
+            text-align: center;
+            opacity: 0.7;
+            margin-bottom: 50px;
+        }
+
+        /* ORGANIGRAMA */
+        .tree {
+            display: flex;
+            justify-content: center;
+        }
+
+        .tree ul {
+            padding-top: 20px;
+            position: relative;
+        }
+
+        .tree li {
+            list-style: none;
+            text-align: center;
+            position: relative;
+            padding: 20px;
+        }
+
+        /* LINEAS TIPO CIRCUITO */
+        .tree li::before, .tree li::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            border-top: 2px solid #00d4ff;
+            width: 50%;
+            height: 20px;
+        }
+
+        .tree li::before { right: 50%; }
+        .tree li::after { left: 50%; border-left: 2px solid #00d4ff; }
+
+        .tree li:only-child::before,
+        .tree li:only-child::after {
+            display: none;
+        }
+
+        /* CAJAS INDUSTRIALES */
+        .box {
+            display: inline-block;
+            padding: 18px 30px;
+            border-radius: 10px;
+            border: 1px solid #00d4ff;
+            background: rgba(0,0,0,0.7);
+            box-shadow: 0 0 15px #00d4ff55;
+            transition: 0.4s;
+            position: relative;
+        }
+
+        .box::after {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: linear-gradient(90deg, transparent, #00d4ff, transparent);
+            animation: scan 2s infinite;
+        }
+
+        @keyframes scan {
+            0% { opacity: 0; }
+            50% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+
+        .box:hover {
+            transform: scale(1.1) rotateX(10deg);
+            box-shadow: 0 0 30px #00d4ff;
+            background: #001f2e;
+        }
+
+        /* NIVELES */
+        .nivel1 {
+            background: #00d4ff;
+            color: black;
+            font-weight: bold;
+        }
+
+        .nivel2 {
+            border-color: #00ffaa;
+        }
+
+        .nivel3 {
+            border-color: #0099ff;
+        }
+
+        /* PANEL DESCRIPCIÓN */
+        .panel {
+            max-width: 900px;
+            margin: 60px auto;
+            padding: 25px;
+            border: 1px solid #00d4ff33;
+            background: rgba(0,0,0,0.6);
+            border-radius: 15px;
+            box-shadow: 0 0 20px #00d4ff22;
+        }
+
+        .panel h3 {
+            margin-bottom: 15px;
+        }
+
+        .panel p {
+            margin: 10px 0;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<h1>⚡ CENTRO DE CONTROL TECNOVA ⚡</h1>
+<p class="subtitulo">Sistema de Planificación Estratégica Industrial y Tecnológica</p>
+
+<div class="tree">
+    <ul>
+        <li>
+            <div class="box nivel1">CEO<br><small>Dirección Estratégica</small></div>
+
+            <ul>
+                <li>
+                    <div class="box nivel2">CTO<br><small>Ingeniería y Tecnología</small></div>
+
+                    <ul>
+                        <li><div class="box nivel3">Desarrollo</div></li>
+                        <li><div class="box nivel3">DevOps</div></li>
+                        <li><div class="box nivel3">Base de Datos</div></li>
+                        <li><div class="box nivel3">Ciberseguridad</div></li>
+                    </ul>
+                </li>
+
+                <li>
+                    <div class="box nivel2">Marketing<br><small>Estrategia Digital</small></div>
+                </li>
+
+                <li>
+                    <div class="box nivel2">RRHH<br><small>Gestión de Talento</small></div>
+                </li>
+
+                <li>
+                    <div class="box nivel2">Finanzas<br><small>Control Económico</small></div>
+                </li>
+            </ul>
+        </li>
+    </ul>
+</div>
+
+<div class="panel">
+    <h3>📊 Planificación Tecnológica Industrial</h3>
+
+    <p><strong>CEO:</strong> Define visión, expansión y estrategia global.</p>
+
+    <p><strong>CTO:</strong> Coordina innovación, automatización y sistemas inteligentes.</p>
+
+    <p><strong>Desarrollo:</strong> Construcción de software industrial.</p>
+    <p><strong>DevOps:</strong> Automatización y despliegue continuo.</p>
+    <p><strong>Base de Datos:</strong> Gestión de información crítica.</p>
+    <p><strong>Ciberseguridad:</strong> Protección de infraestructura digital.</p>
+
+    <p><strong>Marketing:</strong> Posicionamiento tecnológico en el mercado.</p>
+    <p><strong>RRHH:</strong> Desarrollo del talento humano.</p>
+    <p><strong>Finanzas:</strong> Optimización de recursos y rentabilidad.</p>
+</div>
+
+</body>
+</html>

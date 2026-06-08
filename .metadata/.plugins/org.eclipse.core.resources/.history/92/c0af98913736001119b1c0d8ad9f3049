@@ -1,0 +1,25 @@
+package com.UFG.SistemaEventosUFG.controller;
+
+import com.UFG.SistemaEventosUFG.repository.EventoRepository;
+import com.UFG.SistemaEventosUFG.model.Participante;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+
+@Controller
+public class ParticipanteController {
+
+    @Autowired
+    private EventoRepository eventoRepository;
+
+    @GetMapping("/participantes/nuevo")
+    public String nuevoParticipante(Model model) {
+
+        model.addAttribute("participante", new Participante());
+
+        model.addAttribute("eventos", eventoRepository.findAll());
+
+        return "participantes/form";
+    }
+}

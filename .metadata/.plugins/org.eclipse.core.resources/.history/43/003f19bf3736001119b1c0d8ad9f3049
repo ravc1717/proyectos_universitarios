@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Registrar Participante</title>
+</head>
+<body>
+
+<h2>Registrar Participante</h2>
+
+<form th:action="@{/participantes/guardar}" th:object="${participante}" method="post">
+
+    <label>Nombre completo</label>
+    <input type="text" th:field="*{nombreCompleto}" placeholder="Ingresa el nombre del participante" />
+    <br><br>
+
+    <label>Correo electrónico</label>
+    <input type="email" th:field="*{correo}" placeholder="ejemplo@ufg.edu.sv" />
+    <br><br>
+
+    <label>Teléfono</label>
+    <input type="text" th:field="*{telefono}" placeholder="0000-0000" />
+    <br><br>
+
+    <label>Evento / Materia</label>
+    <select th:field="*{evento}" required>
+        <option value="">Seleccione un evento</option>
+
+        <th:block th:each="evento : ${eventos}">
+            <option th:value="${evento.id}"
+                    th:text="${evento.nombreEvento + ' - ' + evento.materia}">
+            </option>
+        </th:block>
+
+    </select>
+
+    <br><br>
+
+    <button type="submit">Guardar Participante</button>
+
+</form>
+
+<br>
+<a href="/participantes">Volver</a>
+
+</body>
+</html>

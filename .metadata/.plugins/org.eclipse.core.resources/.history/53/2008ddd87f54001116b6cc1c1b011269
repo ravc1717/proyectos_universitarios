@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Sabor Express</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+
+        body{
+            background:#f5f5f5;
+            font-family:Arial;
+        }
+
+        .card{
+            border:none;
+            border-radius:20px;
+        }
+
+        #formulario{
+            display:none;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+    <h1 class="text-center mb-5">
+        🍔 Sabor Express
+    </h1>
+
+    <!-- FORMULARIO -->
+
+    <div id="formulario"
+         class="card shadow p-4 mb-5">
+
+        <h2 class="mb-4">
+            🛒 Realizar Pedido
+        </h2>
+
+        <form th:action="@{/guardar}"
+              th:object="${pedido}"
+              method="post">
+
+            <!-- CLIENTE -->
+
+            <div class="mb-3">
+
+                <label>
+                    Cliente
+                </label>
+
+                <input type="text"
+                       th:field="*{cliente}"
+                       class="form-control"
+                       required>
+
+            </div>
+
+            <!-- PLATILLO -->
+
+            <div class="mb-3">
+
+                <label>
+                    Platillo
+                </label>
+
+                <input type="text"
+                       id="platilloSeleccionado"
+                       th:field="*{platillo}"
+                       class="form-control"
+                       readonly>
+
+            </div>
+
+            <!-- PAGO -->
+
+            <div class="mb-3">
+
+                <label>
+                    Método de Pago
+                </label>
+
+                <select th:field="*{metodoPago}"
+                        class="form-select">
+
+                    <option value="Cash">
+                        Cash
+                    </option>
+
+                    <option value="Tarjeta">
+                        Tarjeta
+                    </option>
+
+                </select>
+
+            </div>
+
+            <button class="btn btn-success w-100">
+
+                Confirmar Pedido
+
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- MENU -->
+
+    <div class="row">
+
+        <!-- HAMBURGUESA -->
+
+        <div class="col-md-4 mb-4">
+
+            <div class="card shadow p-3">
+
+                <h3>
+                    Hamburguesa Especial
+                </h3>
+
+                <p>
+                    Carne premium con papas fritas.
+                </p>
+
+                <h4 class="text-success">
+                    $9.99
+                </h4>
+
+                <button class="btn btn-warning w-100"
+                        onclick="abrirFormulario('Hamburguesa Especial')">
+
+                    Pedir
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- ENSALADA -->
+
+        <div class="col-md-4 mb-4">
+
+            <div class="card shadow p-3">
+
+                <h3>
+                    Ensalada César
+                </h3>
+
+                <p>
+                    Pollo a la parrilla y vegetales frescos.
+                </p>
+
+                <h4 class="text-success">
+                    $8.50
+                </h4>
+
+                <button class="btn btn-warning w-100"
+                        onclick="abrirFormulario('Ensalada César')">
+
+                    Pedir
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- POLLO -->
+
+        <div class="col-md-4 mb-4">
+
+            <div class="card shadow p-3">
+
+                <h3>
+                    Pollo BBQ
+                </h3>
+
+                <p>
+                    Con arroz y vegetales salteados.
+                </p>
+
+                <h4 class="text-success">
+                    $10.99
+                </h4>
+
+                <button class="btn btn-warning w-100"
+                        onclick="abrirFormulario('Pollo BBQ')">
+
+                    Pedir
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+    function abrirFormulario(platillo){
+
+        document.getElementById(
+            "formulario"
+        ).style.display = "block";
+
+        document.getElementById(
+            "platilloSeleccionado"
+        ).value = platillo;
+
+        window.scrollTo({
+
+            top:0,
+
+            behavior:"smooth"
+
+        });
+
+    }
+
+</script>
+
+</body>
+
+</html>

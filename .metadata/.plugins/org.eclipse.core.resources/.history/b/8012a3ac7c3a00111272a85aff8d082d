@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Hotel VistaMar</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:#0f172a;
+    color:white;
+}
+
+.container{
+    padding:30px;
+}
+
+.card{
+    display:inline-block;
+    background:#1e293b;
+    padding:20px;
+    margin:10px;
+    border-radius:15px;
+    box-shadow:0 0 15px rgba(0,0,0,0.4);
+}
+
+table{
+    width:100%;
+    margin-top:20px;
+    border-collapse:collapse;
+}
+
+th,td{
+    padding:10px;
+    border-bottom:1px solid #334155;
+}
+
+th{
+    background:#111827;
+    color:#38bdf8;
+}
+
+.btn{
+    padding:6px 10px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.libre{background:#22c55e;color:black;}
+.ocupada{background:#ef4444;color:white;}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🏨 Hotel VistaMar Dashboard</h1>
+
+<!-- FORM CREAR -->
+<form action="/habitaciones/crear" method="post">
+    <input type="number" name="numero" placeholder="Ej: 101" min="101" max="130" required>
+    <button class="btn" type="submit">➕ Agregar</button>
+</form>
+
+<!-- CARDS -->
+<div class="card">
+Total: <span th:text="${#lists.size(habitaciones)}"></span>
+</div>
+
+<div class="card">
+Disponibles:
+<span th:text="${habitaciones.?[estado=='Libre'].size()}"></span>
+</div>
+
+<div class="card">
+Ocupadas:
+<span th:text="${habitaciones.?[estado=='Ocupada'].size()}"></span>
+</div>
+
+<!-- TABLE -->
+<table>
+<tr>
+<th>ID</th>
+<th>Número</th>
+<th>Tipo</th>
+<th>Precio</th>
+<th>Estado</th>
+<th>Acción</th>
+</tr>
+
+<tr th:each="h : ${habitaciones}">
+<td th:text="${h.id}"></td>
+<td th:text="${h.numero}"></td>
+<td th:text="${h.tipo}"></td>
+<td th:text="${h.precio}"></td>
+
+<td th:text="${h.estado}"></td>
+
+<td>
+<form action="/habitaciones/toggle" method="post">
+<input type="hidden" name="id" th:value="${h.id}">
+<button class="btn">Cambiar</button>
+</form>
+</td>
+
+</tr>
+</table>
+
+</div>
+
+</body>
+</html>

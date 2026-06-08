@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Nuevo Evento</title>
+</head>
+<body>
+
+<h1>Nuevo Evento</h1>
+
+<form th:action="@{/eventos/guardar}" th:object="${evento}" method="post">
+
+    <input type="hidden" th:field="*{idEvento}">
+
+    <label>Nombre:</label>
+    <input type="text" th:field="*{nombre}">
+
+    <br><br>
+
+    <label>Descripción:</label>
+    <textarea th:field="*{descripcion}"></textarea>
+
+    <br><br>
+
+    <label>Fecha:</label>
+    <input type="date" th:field="*{fecha}">
+
+    <br><br>
+
+    <label>Lugar:</label>
+    <input type="text" th:field="*{lugar}">
+
+    <br><br>
+
+    <button type="submit">Guardar</button>
+
+</form>
+
+</body>
+</html>

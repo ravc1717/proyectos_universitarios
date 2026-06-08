@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Servicios - Tecnova</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Roboto', sans-serif;
+            background: #0a0f1c;
+            color: white;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 60px;
+            background: rgba(0,0,0,0.6);
+        }
+
+        header h1 {
+            font-family: 'Orbitron', sans-serif;
+            color: #00d4ff;
+        }
+
+        nav a {
+            margin: 0 15px;
+            text-decoration: none;
+            color: white;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #00d4ff;
+        }
+
+        .container {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .container h2 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .container p {
+            color: #ccc;
+        }
+
+        .services {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 40px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            padding: 25px;
+            width: 260px;
+            transition: 0.3s;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0,212,255,0.2);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            background: rgba(0,212,255,0.2);
+        }
+
+        .card h3 {
+            color: #00d4ff;
+        }
+
+        .card p {
+            font-size: 0.95em;
+            color: #ddd;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: rgba(0,0,0,0.5);
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Tecnova</h1>
+    <nav>
+        <a th:href="@{/}">Inicio</a>
+        <a th:href="@{/servicios}">Servicios</a>
+        <a th:href="@{/nosotros}">Nosotros</a>
+        <a th:href="@{/contacto}">Contacto</a>
+    </nav>
+</header>
+
+<div class="container">
+    <h2>Nuestros Servicios</h2>
+    <p>Soluciones tecnológicas diseñadas para llevar tu negocio al siguiente nivel</p>
+</div>
+
+<section class="services">
+
+    <div class="card">
+        <h3>Desarrollo Web</h3>
+        <p>Creación de sistemas web modernos, rápidos y seguros adaptados a tus necesidades.</p>
+    </div>
+
+    <div class="card">
+        <h3>Aplicaciones Móviles</h3>
+        <p>Apps para Android y iOS con diseño intuitivo y alto rendimiento.</p>
+    </div>
+
+    <div class="card">
+        <h3>Seguridad Informática</h3>
+        <p>Protección avanzada contra ataques y gestión segura de datos empresariales.</p>
+    </div>
+
+    <div class="card">
+        <h3>Cloud Computing</h3>
+        <p>Implementación de soluciones en la nube escalables y eficientes.</p>
+    </div>
+
+    <div class="card">
+        <h3>Soporte Técnico</h3>
+        <p>Asistencia profesional para mantener tus sistemas siempre operativos.</p>
+    </div>
+
+    <div class="card">
+        <h3>Consultoría IT</h3>
+        <p>Asesoría estratégica para optimizar procesos tecnológicos en tu empresa.</p>
+    </div>
+
+</section>
+
+<footer>
+    &copy; 2026 Tecnova Solutions | Servicios Tecnológicos
+</footer>
+
+</body>
+</html>

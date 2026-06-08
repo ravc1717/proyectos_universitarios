@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8">
+<title>Asistencias</title>
+
+<style>
+body{
+    font-family: Arial;
+    background:#1c1c1c;
+    color:white;
+}
+
+table{
+    width:90%;
+    margin:auto;
+    border-collapse: collapse;
+}
+
+th,td{
+    border:1px solid #00e6e6;
+    padding:10px;
+    text-align:center;
+}
+
+th{
+    background:#00e6e6;
+    color:black;
+}
+
+button{
+    padding:5px 10px;
+    cursor:pointer;
+}
+
+.presente{background:#00ff99;}
+.ausente{background:#ff4444;}
+</style>
+</head>
+
+<body>
+
+<h2 style="text-align:center;">📋 Control de Asistencias</h2>
+
+<table>
+
+<tr>
+    <th>ID</th>
+    <th>Nombre</th>
+    <th>Correo</th>
+    <th>Carnet</th>
+    <th>Evento</th>
+    <th>Estado</th>
+    <th>Acción</th>
+</tr>
+
+<tr th:each="p : ${participantes}">
+
+    <td th:text="${p.id}"></td>
+    <td th:text="${p.nombre}"></td>
+    <td th:text="${p.correo}"></td>
+    <td th:text="${p.carnet}"></td>
+
+    <td th:text="${p.evento != null ? p.evento.nombre : 'Sin Evento'}"></td>
+
+    <td th:id="'estado' + ${p.id}">
+        Ausente
+    </td>
+
+    <td>
+        <button class="presente"
+            th:onclick="'marcar(' + ${p.id} + ', true)'">
+            ✔
+        </button>
+
+        <button class="ausente"
+            th:onclick="'marcar(' + ${p.id} + ', false)'">
+            ✖
+        </button>
+    </td>
+
+</tr>
+
+</table>
+
+<script>
+function marcar(id, estado){
+
+    console.log("CLICK:", id, estado);
+
+    fetch('/asistencia/marcar', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/x-www-form-urlencoded'
+        },
+        body: 'id=' + id + '&presente=' + estado
+    })
+    .then(r => r.text())
+    .then(data => console.log("RESPUESTA:", data))
+    .catch(err => console.error(err));
+}
+</script>
+
+</body>
+</html>

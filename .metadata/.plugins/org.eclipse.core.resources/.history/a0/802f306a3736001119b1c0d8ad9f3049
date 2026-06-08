@@ -1,0 +1,13 @@
+package com.UFG.SistemaEventosUFG.repository;
+
+import com.UFG.SistemaEventosUFG.controller.ParticipanteController;
+import com.UFG.SistemaEventosUFG.model.Participante;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public interface ParticipanteRepository extends JpaRepository<Participante, Long> {
+
+	void save(ParticipanteController participante);
+
+}

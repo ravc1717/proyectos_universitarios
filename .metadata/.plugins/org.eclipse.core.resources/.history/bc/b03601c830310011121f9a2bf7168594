@@ -1,0 +1,23 @@
+<form th:action="@{/participantes/guardar}" th:object="${participante}" method="post">
+
+    <label>Nombre</label>
+    <input type="text" th:field="*{nombre}" class="form-control">
+
+    <label>Correo</label>
+    <input type="email" th:field="*{correo}" class="form-control">
+
+    <label>Teléfono</label>
+    <input type="text" th:field="*{telefono}" class="form-control">
+
+    <label>Evento / Materia</label>
+    <select th:field="*{evento}" class="form-control">
+        <option value="">Seleccione un evento</option>
+        <option th:each="e : ${eventos}"
+                th:value="${e.id}"
+                th:text="${e.materia + ' - ' + e.profesor + ' - ' + e.horario}">
+        </option>
+    </select>
+
+    <br>
+    <button type="submit" class="btn btn-primary">Guardar Participante</button>
+</form>

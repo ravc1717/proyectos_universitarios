@@ -1,0 +1,8 @@
+package com.hotel.vistamar.repository;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.hotel.vistamar.model.Reserva;
+
+public interface ReservaRepository extends JpaRepository<Reserva, Long> {
+}

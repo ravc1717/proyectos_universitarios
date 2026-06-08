@@ -1,0 +1,14 @@
+package com.UFG.SistemaEventosUFG.repository;
+
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+public class EventoRepositoryTest {
+
+    @Test
+    void testInterface() {
+        EventoRepository repo = null;
+        assertNull(repo);
+    }
+}

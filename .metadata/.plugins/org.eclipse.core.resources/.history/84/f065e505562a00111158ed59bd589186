@@ -1,0 +1,133 @@
+package com.hotel.vistamar.controller;
+
+import com.hotel.vistamar.model.Habitacion;
+import com.hotel.vistamar.repository.HabitacionRepository;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.*;
+
+import jakarta.annotation.PostConstruct;
+import java.util.List;
+
+@Controller
+@RequestMapping("/habitaciones")
+public class HabitacionController {
+
+    private final HabitacionRepository repo;
+
+    public HabitacionController(HabitacionRepository repo) {
+        this.repo = repo;
+    }
+
+    // LISTAR TODAS LAS HABITACIONES
+    @GetMapping
+    public String listar(Model model) {
+        model.addAttribute("habitaciones", repo.findAll());
+        return "lista_habitaciones";
+    }
+
+    // NUEVA HABITACIÓN
+    @GetMapping("/nueva")
+    public String nueva(Model model) {
+        model.addAttribute("habitacion", new Habitacion());
+        return "form_habitacion";
+    }
+
+    // GUARDAR Y EDITAR
+    @PostMapping
+    public String guardar(@ModelAttribute Habitacion habitacion, Model model) {
+
+        boolean existe = repo.findAll().stream()
+                .anyMatch(h -> h.getNumero().equals(habitacion.getNumero())
+                        && (habitacion.getId() == null || !h.getId().equals(habitacion.getId())));
+
+        if (existe) {
+            model.addAttribute("error", "⚠️ El número ya existe");
+            return "form_habitacion";
+        }
+
+        if (habitacion.getEstado() == null) {
+            habitacion.setEstado("Disponible");
+        }
+
+        repo.save(habitacion);
+        return "redirect:/habitaciones";
+    }
+
+    // EDITAR
+    @GetMapping("/editar/{id}")
+    public String editar(@PathVariable Long id, Model model) {
+        Habitacion habitacion = repo.findById(id).orElse(null);
+
+        if (habitacion == null) {
+            return "redirect:/habitaciones";
+        }
+
+        model.addAttribute("habitacion", habitacion);
+        return "form_habitacion";
+    }
+
+    // ELIMINAR
+    @GetMapping("/eliminar/{id}")
+    public String eliminar(@PathVariable Long id) {
+        repo.deleteById(id);
+        return "redirect:/habitaciones";
+    }
+
+    // NUEVO: VER HABITACIONES POR TIPO (Simple, Doble, Suite)
+    @GetMapping("/tipos")
+    public String verPorTipo(Model model) {
+        List<Habitacion> habitaciones = repo.findAll();
+
+        // OPCIONAL: si quieres asignar tipo automático según número
+        for (Habitacion h : habitaciones) {
+            long num = Long.parseLong(h.getNumero());
+            if (num >= 102 && num <= 110) {
+                h.setTipo("Simple");
+            } else if (num >= 111 && num <= 120) {
+                h.setTipo("Doble");
+            } else if (num >= 121 && num <= 130) {
+                h.setTipo("Suite");
+            }
+        }
+
+        model.addAttribute("habitaciones", habitaciones);
+        return "habitaciones_tipos";
+    }
+
+    // OPCIONAL: Inicializar habitaciones por primera vez
+    @PostConstruct
+    public void crearHabitacionesPorDefecto() {
+        // Simples 102-110
+        for (long i = 102; i <= 110; i++) {
+            if (!repo.findAll().stream().anyMatch(h -> h.getNumero().equals(String.valueOf(i)))) {
+                Habitacion h = new Habitacion();
+                h.setNumero(String.valueOf(i));
+                h.setTipo("Simple");
+                h.setEstado("Disponible");
+                repo.save(h);
+            }
+        }
+        // Dobles 111-120
+        for (long i = 111; i <= 120; i++) {
+            if (!repo.findAll().stream().anyMatch(h -> h.getNumero().equals(String.valueOf(i)))) {
+                Habitacion h = new Habitacion();
+                h.setNumero(String.valueOf(i));
+                h.setTipo("Doble");
+                h.setEstado("Disponible");
+                repo.save(h);
+            }
+        }
+        // Suites 121-130
+        for (long i = 121; i <= 130; i++) {
+            if (!repo.findAll().stream().anyMatch(h -> h.getNumero().equals(String.valueOf(i)))) {
+                Habitacion h = new Habitacion();
+                h.setNumero(String.valueOf(i));
+                h.setTipo("Suite");
+                h.setEstado("Disponible");
+                repo.save(h);
+            }
+        }
+    }
+
+}

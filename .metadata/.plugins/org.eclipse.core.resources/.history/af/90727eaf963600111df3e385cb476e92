@@ -1,0 +1,7 @@
+package com.UFG.SistemaEventosUFG.repository;
+
+import com.UFG.SistemaEventosUFG.model.CategoriaEvento;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface CategoriaEventoRepository extends JpaRepository<CategoriaEvento, Long> {
+}

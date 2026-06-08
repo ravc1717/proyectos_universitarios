@@ -1,0 +1,75 @@
+package com.UFG.SistemaEventosUFG;
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.stereotype.Component;
+
+import com.UFG.SistemaEventosUFG.model.Evento;
+import com.UFG.SistemaEventosUFG.repository.EventoRepository;
+
+import java.time.LocalDate;
+
+@Component
+public class DataLoader implements CommandLineRunner {
+
+    private final EventoRepository eventoRepository;
+
+    public DataLoader(EventoRepository eventoRepository) {
+        this.eventoRepository = eventoRepository;
+    }
+
+    @Override
+    public void run(String... args) {
+
+        if (eventoRepository.count() == 0) {
+
+            eventoRepository.save(new Evento(
+                    null,
+                    "Introducción a la Inteligencia Artificial",
+                    "Fundamentos de Inteligencia Artificial",
+                    "María Fernanda López Rivera",
+                    "8:00 AM - 10:00 AM",
+                    "A1-2",
+                    LocalDate.of(2026, 4, 11)
+            ));
+
+            eventoRepository.save(new Evento(
+                    null,
+                    "Desarrollo Web Moderno con Spring Boot",
+                    "Programación Web Avanzada",
+                    "Carlos Eduardo Martínez Pérez",
+                    "10:00 AM - 12:00 PM",
+                    "A11-12",
+                    LocalDate.of(2026, 4, 11)
+            ));
+
+            eventoRepository.save(new Evento(
+                    null,
+                    "Ciberseguridad y Protección de Redes",
+                    "Seguridad Informática",
+                    "Ana Gabriela Hernández Castro",
+                    "12:00 PM - 2:00 PM",
+                    "A21-22",
+                    LocalDate.of(2026, 4, 11)
+            ));
+
+            eventoRepository.save(new Evento(
+                    null,
+                    "Programación de Aplicaciones Móviles",
+                    "Desarrollo de Apps Android",
+                    "José Ricardo Alvarado Gómez",
+                    "2:00 PM - 4:00 PM",
+                    "A31-32",
+                    LocalDate.of(2026, 4, 11)
+            ));
+
+            eventoRepository.save(new Evento(
+                    null,
+                    "Robótica y Automatización Industrial",
+                    "Automatización y Robótica",
+                    "Patricia Elena Ramírez Duarte",
+                    "4:00 PM - 5:00 PM",
+                    "A41-42",
+                    LocalDate.of(2026, 4, 11)
+            ));
+        }
+    }
+}

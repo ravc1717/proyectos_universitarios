@@ -1,0 +1,42 @@
+package com.UFG.SistemaEventosUFG.controller;
+
+import com.UFG.SistemaEventosUFG.model.CategoriaEvento;
+import com.UFG.SistemaEventosUFG.repository.CategoriaEventoRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.*;
+
+@Controller
+public class CategoriaEventoController {
+
+    @Autowired
+    private CategoriaEventoRepository categoriaRepo;
+
+    // 📋 LISTAR
+    @GetMapping("/categoriaevento")
+    public String categoriaEvento(Model model) {
+
+        model.addAttribute("categorias", categoriaRepo.findAll());
+
+        return "categoria_evento/lista";
+    }
+
+    // ➕ FORMULARIO NUEVO
+    @GetMapping("/categoriaevento/nuevo")
+    public String nuevoCategoriaEvento(Model model) {
+
+        model.addAttribute("categoria", new CategoriaEvento());
+
+        return "categoria_evento/formulario";
+    }
+
+    // 💾 GUARDAR
+    @PostMapping("/categoriaevento/guardar")
+    public String guardarCategoria(@ModelAttribute CategoriaEvento categoria) {
+
+        categoriaRepo.save(categoria);
+
+        return "redirect:/categoriaevento";
+    }
+}

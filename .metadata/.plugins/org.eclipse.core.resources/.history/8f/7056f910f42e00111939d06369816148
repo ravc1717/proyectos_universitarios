@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Nuevo Evento - UFG</title>
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+
+    <style>
+        body{
+            background: linear-gradient(135deg,#0f172a,#1e293b);
+            min-height:100vh;
+            color:white;
+            font-family: Arial, sans-serif;
+        }
+
+        .contenedor{
+            max-width:800px;
+            margin:50px auto;
+        }
+
+        .card-formulario{
+            background:#111827;
+            border:none;
+            border-radius:25px;
+            box-shadow:0 0 25px rgba(0,0,0,0.45);
+            overflow:hidden;
+        }
+
+        .encabezado{
+            background: linear-gradient(90deg,#2563eb,#1d4ed8);
+            padding:30px;
+            text-align:center;
+        }
+
+        .encabezado h1{
+            margin:0;
+            font-size:2rem;
+            font-weight:bold;
+        }
+
+        .encabezado p{
+            margin-top:10px;
+            color:#dbeafe;
+        }
+
+        .contenido{
+            padding:35px;
+        }
+
+        .form-label{
+            font-weight:bold;
+            margin-bottom:8px;
+        }
+
+        .form-control{
+            background:#1f2937;
+            border:1px solid #374151;
+            color:white;
+            border-radius:12px;
+            padding:12px;
+        }
+
+        .form-control:focus{
+            background:#1f2937;
+            color:white;
+            border-color:#2563eb;
+            box-shadow:0 0 0 0.2rem rgba(37,99,235,0.25);
+        }
+
+        textarea{
+            resize:none;
+        }
+
+        .botones{
+            margin-top:30px;
+            display:flex;
+            gap:15px;
+        }
+
+        .btn-guardar{
+            flex:1;
+            background:#16a34a;
+            border:none;
+            border-radius:12px;
+            padding:12px;
+            font-weight:bold;
+        }
+
+        .btn-guardar:hover{
+            background:#15803d;
+        }
+
+        .btn-volver{
+            flex:1;
+            border-radius:12px;
+            padding:12px;
+            font-weight:bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container contenedor">
+
+    <div class="card card-formulario">
+
+        <div class="encabezado">
+            <h1>Nuevo Evento Tecnológico</h1>
+            <p>Universidad Francisco Gavidia</p>
+        </div>
+
+        <div class="contenido">
+
+            <form th:action="@{/eventos/guardar}" th:object="${evento}" method="post">
+
+                <input type="hidden" th:field="*{idEvento}">
+
+                <div class="mb-3">
+                    <label class="form-label">Nombre del Evento</label>
+                    <input type="text"
+                           th:field="*{nombre}"
+                           class="form-control"
+                           placeholder="Ejemplo: Congreso de Inteligencia Artificial"
+                           required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Descripción</label>
+                    <textarea th:field="*{descripcion}"
+                              class="form-control"
+                              rows="4"
+                              placeholder="Describe el evento..."
+                              required></textarea>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Fecha</label>
+                        <input type="date"
+                               th:field="*{fecha}"
+                               class="form-control"
+                               required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Lugar</label>
+                        <input type="text"
+                               th:field="*{lugar}"
+                               class="form-control"
+                               placeholder="Ejemplo: Auditorio Central"
+                               required>
+                    </div>
+                </div>
+
+                <div class="botones">
+                    <button type="submit" class="btn btn-success btn-guardar">
+                        Guardar Evento
+                    </button>
+
+                    <a th:href="@{/eventos}" class="btn btn-outline-light btn-volver">
+                        Volver
+                    </a>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

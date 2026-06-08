@@ -1,0 +1,32 @@
+package com.UFG.SistemaEventosUFG.service;
+
+import com.UFG.SistemaEventosUFG.controller.ParticipanteController;
+import com.UFG.SistemaEventosUFG.model.Participante;
+import com.UFG.SistemaEventosUFG.repository.ParticipanteRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class ParticipanteService {
+
+    @Autowired
+    private ParticipanteRepository participanteRepository;
+
+    public List<ParticipanteController> listarTodos() {
+        return participanteRepository.findAll();
+    }
+
+    public Participante guardar(Participante participante) {
+        return participanteRepository.save(participante);
+    }
+
+    public ParticipanteController obtenerPorId(Long id) {
+        return participanteRepository.findById(id).orElse(null);
+    }
+
+    public void eliminar(Long id) {
+        participanteRepository.deleteById(id);
+    }
+}

@@ -1,0 +1,50 @@
+package com.hotel.vistamar.controller;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.*;
+import com.hotel.vistamar.model.Habitacion;
+import com.hotel.vistamar.service.HabitacionService;
+import java.util.List;
+
+@Controller
+@RequestMapping("/habitaciones")
+public class HabitacionController {
+
+    private final HabitacionService habitacionService;
+
+    public HabitacionController(HabitacionService habitacionService) {
+        this.habitacionService = habitacionService;
+    }
+
+    @GetMapping
+    public String listarHabitaciones(Model model) {
+        List<Habitacion> lista = habitacionService.listarHabitaciones();
+        model.addAttribute("habitaciones", lista);
+        return "habitaciones"; // Tu vista Thymeleaf
+    }
+
+    @GetMapping("/nueva")
+    public String nuevaHabitacion(Model model) {
+        model.addAttribute("habitacion", new Habitacion());
+        return "habitacion_form"; // Tu formulario
+    }
+
+    @PostMapping("/guardar")
+    public String guardarHabitacion(@ModelAttribute Habitacion habitacion) {
+        habitacionService.guardar(habitacion);
+        return "redirect:/habitaciones";
+    }
+
+    @GetMapping("/editar/{id}")
+    public String editarHabitacion(@PathVariable Integer id, Model model) {
+        model.addAttribute("habitacion", habitacionService.obtenerPorId(id));
+        return "habitacion_form";
+    }
+
+    @GetMapping("/eliminar/{id}")
+    public String eliminarHabitacion(@PathVariable Integer id) {
+        habitacionService.eliminar(id);
+        return "redirect:/habitaciones";
+    }
+}

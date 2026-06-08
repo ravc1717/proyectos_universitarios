@@ -1,0 +1,77 @@
+package com.hotel.vistamar.controller;
+
+import java.time.temporal.ChronoUnit;
+import java.util.List;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.*;
+
+import com.hotel.vistamar.model.Reserva;
+import com.hotel.vistamar.repository.HabitacionRepository;
+import com.hotel.vistamar.repository.ReservaRepository;
+import com.hotel.vistamar.repository.UsuarioRepository;
+
+@Controller
+@RequestMapping("/reservas")
+public class ReservaController {
+
+    private final ReservaRepository reservaRepo;
+    private final UsuarioRepository usuarioRepo;
+    private final HabitacionRepository habitacionRepo;
+
+    public ReservaController(ReservaRepository reservaRepo, UsuarioRepository usuarioRepo, HabitacionRepository habitacionRepo) {
+        this.reservaRepo = reservaRepo;
+        this.usuarioRepo = usuarioRepo;
+        this.habitacionRepo = habitacionRepo;
+    }
+
+    // Listar todas las reservas
+    @GetMapping
+    public String listar(Model model) {
+        List<Reserva> reservas = reservaRepo.findAll();
+        model.addAttribute("reservas", reservas);
+        return "lista"; // Thymeleaf: lista.html
+    }
+
+    // Mostrar formulario para nueva reserva
+    @GetMapping("/nueva")
+    public String nuevaReserva(Model model) {
+        model.addAttribute("reserva", new Reserva());
+        model.addAttribute("usuarios", usuarioRepo.findAll());
+        model.addAttribute("habitaciones", habitacionRepo.findAll());
+        return "formulario"; // Thymeleaf: formulario.html
+    }
+
+    // Guardar reserva (crear o actualizar)
+    @PostMapping("/guardar")
+    public String guardar(@ModelAttribute Reserva reserva) {
+
+        // Validar fechas
+        if (reserva.getFecha_inicio() == null || reserva.getFecha_fin() == null) {
+            reserva.setTotal(0.0); // no hay fechas -> total = 0
+        } else {
+            long dias = ChronoUnit.DAYS.between(reserva.getFecha_inicio(), reserva.getFecha_fin());
+            if (dias <= 0) dias = 1; // mínimo 1 día
+
+            // Calcular total solo si hay habitación
+            if (reserva.getHabitacion() != null) {
+                reserva.setTotal(dias * reserva.getHabitacion().getPrecio());
+            } else {
+                reserva.setTotal(0.0);
+            }
+        }
+
+        reservaRepo.save(reserva);
+        return "redirect:/reservas";
+    }
+
+    // Eliminar reserva por ID
+    @GetMapping("/eliminar/{id}")
+    public String eliminar(@PathVariable Long id) {
+        if (reservaRepo.existsById(id)) { // validar existencia antes de eliminar
+            reservaRepo.deleteById(id);
+        }
+        return "redirect:/reservas";
+    }
+}

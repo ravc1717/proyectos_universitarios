@@ -1,0 +1,73 @@
+package com.hotel.vistamar.controller;
+
+import com.hotel.vistamar.model.Habitacion;
+import com.hotel.vistamar.repository.HabitacionRepository;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.*;
+
+@Controller
+@RequestMapping("/habitaciones")
+public class HabitacionController {
+
+    private final HabitacionRepository repo;
+
+    public HabitacionController(HabitacionRepository repo) {
+        this.repo = repo;
+    }
+
+    // LISTAR
+    @GetMapping
+    public String listar(Model model) {
+        model.addAttribute("habitaciones", repo.findAll());
+        return "lista_habitaciones";
+    }
+
+    // NUEVA
+    @GetMapping("/nueva")
+    public String nueva(Model model) {
+        model.addAttribute("habitacion", new Habitacion());
+        return "form_habitacion";
+    }
+
+    // GUARDAR Y EDITAR (MISMO MÉTODO)
+    @PostMapping
+    public String guardar(@ModelAttribute Habitacion habitacion, Model model) {
+
+        boolean existe = repo.findAll().stream()
+                .anyMatch(h -> h.getNumero().equals(habitacion.getNumero())
+                        && (habitacion.getId() == null || !h.getId().equals(habitacion.getId())));
+
+        if (existe) {
+            model.addAttribute("error", "⚠️ El número ya existe");
+            return "form_habitacion";
+        }
+
+        if (habitacion.getEstado() == null) {
+            habitacion.setEstado("Disponible");
+        }
+
+        repo.save(habitacion);
+        return "redirect:/habitaciones";
+    }
+
+    // EDITAR
+    @GetMapping("/editar/{id}")
+    public String editar(@PathVariable Long id, Model model) {
+        Habitacion habitacion = repo.findById(id).orElse(null);
+
+        if (habitacion == null) {
+            return "redirect:/habitaciones";
+        }
+
+        model.addAttribute("habitacion", habitacion);
+        return "form_habitacion";
+    }
+
+    // ELIMINAR
+    @GetMapping("/eliminar/{id}")
+    public String eliminar(@PathVariable Long id) {
+        repo.deleteById(id);
+        return "redirect:/habitaciones";
+    }
+}

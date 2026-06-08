@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Nuevo Cliente</title>
+</head>
+<body>
+
+<h1>Registrar Cliente</h1>
+
+<form th:action="@{/guardar}" method="post" th:object="${cliente}">
+    Nombre: <input type="text" th:field="*{nombre}" /><br><br>
+    Correo: <input type="email" th:field="*{correo}" /><br><br>
+
+    <button type="submit">Guardar</button>
+</form>
+
+<a href="/">Volver</a>
+
+</body>
+</html>

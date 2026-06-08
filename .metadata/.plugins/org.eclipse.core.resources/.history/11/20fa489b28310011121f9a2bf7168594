@@ -1,0 +1,39 @@
+package com.UFG.SistemaEventosUFG.controller;
+
+import com.UFG.SistemaEventosUFG.model.Participante;
+import com.UFG.SistemaEventosUFG.repository.EventoRepository;
+import com.UFG.SistemaEventosUFG.repository.ParticipanteRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.*;
+
+@Controller
+@RequestMapping("/participantes")
+public class ParticipanteController {
+
+    @Autowired
+    private ParticipanteRepository participanteRepository;
+
+    @Autowired
+    private EventoRepository eventoRepository;
+
+    @GetMapping
+    public String listar(Model model) {
+        model.addAttribute("participantes", participanteRepository.findAll());
+        return "participantes/lista";
+    }
+
+    @GetMapping("/nuevo")
+    public String nuevo(Model model) {
+        model.addAttribute("participante", new Participante());
+        model.addAttribute("eventos", eventoRepository.findAll());
+        return "participantes/formulario";
+    }
+
+    @PostMapping("/guardar")
+    public String guardar(@ModelAttribute Participante participante) {
+        participanteRepository.save(participante);
+        return "redirect:/participantes";
+    }
+}

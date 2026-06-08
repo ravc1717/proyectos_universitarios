@@ -1,0 +1,6 @@
+spring.datasource.url=jdbc:sqlserver://localhost:1433;databaseName=Parcial1DB;encrypt=true;trustServerCertificate=true
+spring.datasource.username=rodrigo
+spring.datasource.password=1234
+
+spring.jpa.hibernate.ddl-auto=none
+spring.jpa.show-sql=true

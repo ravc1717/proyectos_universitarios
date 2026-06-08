@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring accessors="true" comment="Delete element from project &apos;TripsElSalvador&apos;&#x0D;&#x0A;- Original project: &apos;TripsElSalvador&apos;&#x0D;&#x0A;- Original element: &apos;com.trips.controller.ViajeRepository.java&apos;" description="Delete element" element1="/src\/main\/java=/optional=/true=/=/maven.pomderived=/true=/&lt;com.trips.controller{ViajeRepository.java" elements="1" flags="589830" id="org.eclipse.jdt.ui.delete" resources="0" stamp="1778344697864" subPackages="false" version="1.0"/>
+</session>

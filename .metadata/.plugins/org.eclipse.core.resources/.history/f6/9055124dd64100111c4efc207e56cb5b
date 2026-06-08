@@ -1,0 +1,40 @@
+package com.vistamar.hotelvistamar.controller;
+
+import com.vistamar.hotelvistamar.service.IUsuarioService;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.web.servlet.MockMvc;
+
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+@WebMvcTest(UsuarioController.class)
+class UsuarioControllerTest {
+
+    @Autowired
+    private MockMvc mockMvc;
+
+    // 🔥 IMPORTANTE: mock del service (NO repository)
+    @MockBean
+    private IUsuarioService service;
+
+    // ✅ GET /usuarios
+    @Test
+    void testMostrarFormulario() throws Exception {
+        mockMvc.perform(get("/usuarios"))
+                .andExpect(status().isOk());
+    }
+
+    // ✅ POST /usuarios/guardar
+    @Test
+    void testGuardarUsuario() throws Exception {
+        mockMvc.perform(post("/usuarios/guardar")
+                        .param("nombre", "Rodrigo")
+                        .param("email", "test@test.com"))
+                .andExpect(status().is3xxRedirection());
+    }
+}

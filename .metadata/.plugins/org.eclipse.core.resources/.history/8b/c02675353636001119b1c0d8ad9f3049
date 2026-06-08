@@ -1,0 +1,21 @@
+package com.UFG.SistemaEventosUFG.model;
+
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "eventos")
+public class Evento {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String nombreEvento;
+    private String materia;
+    private String profesor;
+    private String horario;
+    private String aula;
+    private String fecha;
+
+    // getters y setters
+}

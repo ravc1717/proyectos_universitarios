@@ -1,0 +1,57 @@
+package com.sabor_express.controller;
+
+import com.sabor_express.model.Pedido;
+import com.sabor_express.repository.PedidoRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.*;
+
+@Controller
+@RequestMapping("/pedido")
+public class PedidoController {
+
+    @Autowired
+    private PedidoRepository pedidoRepository;
+
+    @GetMapping("/nuevo")
+    public String nuevoPedido(
+            @RequestParam(value = "nombre", required = false) String nombre,
+            @RequestParam(value = "precio", required = false) Double precio,
+            Model model) {
+
+        if (nombre == null || precio == null) {
+            throw new IllegalArgumentException("Nombre o precio no enviados");
+        }
+
+        Pedido pedido = new Pedido();
+        pedido.setNombrePlatillo(nombre);
+
+        model.addAttribute("pedido", pedido);
+        model.addAttribute("precio", precio);
+
+        return "pedido-form";
+    }
+
+    @PostMapping("/guardar")
+    public String guardarPedido(
+            @ModelAttribute Pedido pedido,
+            @RequestParam("precio") Double precio) {
+
+        pedido.setEstado("Pendiente");
+
+        pedido.setTotal(pedido.getCantidad() * precio);
+
+        pedidoRepository.save(pedido);
+
+        return "redirect:/pedido/lista";
+    }
+
+    @GetMapping("/lista")
+    public String lista(Model model) {
+
+        model.addAttribute("pedidos", pedidoRepository.findAll());
+
+        return "pedido-lista";
+    }
+}

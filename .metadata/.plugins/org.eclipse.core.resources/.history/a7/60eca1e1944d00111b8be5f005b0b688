@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Hotel VistaMar</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Segoe UI',sans-serif;
+        }
+
+        body{
+            background:
+                    radial-gradient(circle at top left,#132238,transparent 35%),
+                    radial-gradient(circle at bottom right,#0f3460,transparent 35%),
+                    #050d18;
+            color:white;
+            min-height:100vh;
+            padding:30px;
+        }
+
+        h1{
+            text-align:center;
+            font-size:42px;
+            margin-bottom:40px;
+            color:#00e5ff;
+            text-shadow:0 0 25px #00e5ff;
+            letter-spacing:2px;
+        }
+
+        .grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+            gap:25px;
+        }
+
+        .card{
+            background:rgba(255,255,255,0.05);
+            border:1px solid rgba(255,255,255,0.15);
+            border-radius:24px;
+            overflow:hidden;
+            backdrop-filter:blur(10px);
+            transition:0.4s;
+            box-shadow:0 0 20px rgba(0,229,255,0.15);
+        }
+
+        .card:hover{
+            transform:translateY(-10px);
+            box-shadow:0 0 35px rgba(0,229,255,0.4);
+        }
+
+        .img{
+            height:220px;
+            background-size:cover;
+            background-position:center;
+        }
+
+        /* SIMPLE */
+        .simple{
+            background-image:url('https://images.unsplash.com/photo-1590490360182-c33d57733427?q=80&w=1200&auto=format&fit=crop');
+        }
+
+        /* DOBLE */
+        .doble{
+            background-image:url('https://images.unsplash.com/photo-1566665797739-1674de7a421a?q=80&w=1200&auto=format&fit=crop');
+        }
+
+        /* SUITE */
+        .suite{
+            background-image:url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=1200&auto=format&fit=crop');
+        }
+
+        .content{
+            padding:25px;
+        }
+
+        .numero{
+            font-size:30px;
+            font-weight:bold;
+            color:#00e5ff;
+            margin-bottom:10px;
+        }
+
+        .tipo{
+            font-size:18px;
+            margin-bottom:15px;
+            color:#d8d8d8;
+        }
+
+        .estado{
+            display:inline-block;
+            padding:10px 18px;
+            border-radius:30px;
+            font-size:14px;
+            font-weight:bold;
+            margin-bottom:20px;
+        }
+
+        .disponible{
+            background:#00ff9d22;
+            color:#00ff9d;
+            border:1px solid #00ff9d;
+        }
+
+        .ocupada{
+            background:#ff003322;
+            color:#ff4d6d;
+            border:1px solid #ff4d6d;
+        }
+
+        .botones{
+            display:flex;
+            flex-direction:column;
+            gap:12px;
+        }
+
+        .btn{
+            text-decoration:none;
+            text-align:center;
+            padding:14px;
+            border-radius:14px;
+            font-weight:bold;
+            transition:0.3s;
+        }
+
+        .reservar{
+            background:linear-gradient(90deg,#00e5ff,#00b4ff);
+            color:black;
+        }
+
+        .reservar:hover{
+            transform:scale(1.03);
+            box-shadow:0 0 18px #00e5ff;
+        }
+
+        .ocup{
+            background:linear-gradient(90deg,#ff512f,#dd2476);
+            color:white;
+        }
+
+        .ocup:hover{
+            transform:scale(1.03);
+        }
+
+        .libre{
+            background:linear-gradient(90deg,#00c853,#64dd17);
+            color:black;
+        }
+
+        .libre:hover{
+            transform:scale(1.03);
+        }
+
+        .nodisponible{
+            background:#444;
+            color:#bbb;
+            cursor:not-allowed;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<h1>🏨 HOTEL VISTAMAR - SISTEMA INTELIGENTE - CREADO POR ING.RODRIGO VALDEZ</h1>
+
+<div class="grid">
+
+    <div class="card" th:each="h : ${habitaciones}">
+
+        <div class="img"
+             th:classappend="${h.tipo == 'Simple'} ? ' simple' :
+                             (${h.tipo == 'Doble'} ? ' doble' : ' suite')">
+        </div>
+
+        <div class="content">
+
+            <div class="numero">
+                Habitación <span th:text="${h.numero}"></span>
+            </div>
+
+            <div class="tipo">
+                Tipo:
+                <span th:text="${h.tipo}"></span>
+            </div>
+
+            <div class="estado"
+                 th:classappend="${h.estado == 'DISPONIBLE'} ? ' disponible' : ' ocupada'">
+
+                <span th:text="${h.estado}"></span>
+
+            </div>
+
+            <div class="botones">
+
+                <a th:if="${h.estado == 'DISPONIBLE'}"
+                   th:href="@{/reservar/{id}(id=${h.id})}"
+                   class="btn reservar">
+                    Reservar
+                </a>
+
+                <a th:if="${h.estado == 'OCUPADA'}"
+                   class="btn nodisponible">
+                    No disponible
+                </a>
+
+                <a th:href="@{/habitaciones/ocupar/{id}(id=${h.id})}"
+                   class="btn ocup">
+                    Marcar Ocupada
+                </a>
+
+                <a th:href="@{/habitaciones/disponible/{id}(id=${h.id})}"
+                   class="btn libre">
+                    Marcar Disponible
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,7 @@
+spring.application.name=Parcial1
+spring.datasource.url=jdbc:sqlserver://localhost:1433;databaseName=Parcial1DB;integratedSecurity=true;trustServerCertificate=true
+spring.datasource.driver-class-name=com.microsoft.sqlserver.jdbc.SQLServerDriver
+
+spring.jpa.hibernate.ddl-auto=none
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.SQLServerDialect

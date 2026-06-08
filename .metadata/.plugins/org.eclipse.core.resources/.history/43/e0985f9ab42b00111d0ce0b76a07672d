@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Nueva Reserva</title>
+</head>
+<body>
+<h2>Nueva Reserva</h2>
+
+<form th:action="@{/reservas/guardar}" method="post">
+
+    <label>Fecha Inicio:</label>
+    <input type="date" name="fechaInicio" required><br>
+
+    <label>Fecha Fin:</label>
+    <input type="date" name="fechaFin" required><br>
+
+    <label>Habitación:</label>
+    <select name="habitacionId" required>
+        <option th:each="h : ${habitaciones}" 
+                th:value="${h.id}" 
+                th:text="${h.numero + ' - ' + h.estado}">
+        </option>
+    </select><br>
+
+    <label>Usuario:</label>
+    <select name="usuarioId" required>
+        <option th:each="u : ${usuarios}" 
+                th:value="${u.id}" 
+                th:text="${u.nombre}">
+        </option>
+    </select><br><br>
+
+    <button type="submit">Guardar</button>
+</form>
+
+<br>
+<a th:href="@{/reservas}">Volver a la lista de reservas</a>
+</body>
+</html>

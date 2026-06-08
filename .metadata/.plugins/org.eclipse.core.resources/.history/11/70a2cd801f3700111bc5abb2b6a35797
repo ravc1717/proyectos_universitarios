@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Registro UFG</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: white;
+            padding: 20px;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin: 6px 0;
+            border-radius: 8px;
+            border: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #00c6ff;
+            border: none;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 20px;
+            background: white;
+            color: black;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th {
+            background: #203a43;
+            color: white;
+            padding: 10px;
+        }
+
+        td {
+            padding: 10px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <h2>🎓 Registro de Participantes UFG</h2>
+
+    <!-- FORMULARIO -->
+    <form th:action="@{/guardarParticipante}" th:object="${participante}" method="post">
+
+        <input type="text" th:field="*{nombre}" placeholder="Nombre" required>
+        <input type="text" th:field="*{carnet}" placeholder="Carnet" required>
+        <input type="email" th:field="*{correo}" placeholder="Correo" required>
+
+        <select th:field="*{curso}" required>
+            <option value="">Seleccione curso</option>
+
+            <option value="Programación Web - Carlos Martínez López - 08:00-10:00 - CC1">
+                Programación Web | Carlos Martínez López | 08:00-10:00 | CC1
+            </option>
+
+            <option value="Inteligencia Artificial - Ana López Rodríguez - 10:00-12:00 - CC2">
+                Inteligencia Artificial | Ana López Rodríguez | 10:00-12:00 | CC2
+            </option>
+
+            <option value="Ciberseguridad - José García Hernández - 12:00-14:00 - CC3">
+                Ciberseguridad | José García Hernández | 12:00-14:00 | CC3
+            </option>
+
+            <option value="Bases de Datos - María González Pérez - 14:00-16:00 - CC4">
+                Bases de Datos | María González Pérez | 14:00-16:00 | CC4
+            </option>
+
+            <option value="IoT - Luis Hernández Ramírez - 15:00-17:00 - CC5">
+                IoT | Luis Hernández Ramírez | 15:00-17:00 | CC5
+            </option>
+
+        </select>
+
+        <button type="submit">💾 Guardar</button>
+
+    </form>
+
+    <!-- TABLA -->
+    <h3>📋 Participantes registrados</h3>
+
+    <table>
+        <tr>
+            <th>Nombre</th>
+            <th>Carnet</th>
+            <th>Correo</th>
+            <th>Curso</th>
+        </tr>
+
+        <tr th:each="p : ${lista}">
+            <td th:text="${p.nombre}"></td>
+            <td th:text="${p.carnet}"></td>
+            <td th:text="${p.correo}"></td>
+            <td th:text="${p.curso}"></td>
+        </tr>
+
+    </table>
+
+</div>
+
+</body>
+</html>

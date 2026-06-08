@@ -1,0 +1,64 @@
+package com.hotel.vistamar.controller;
+
+import java.time.temporal.ChronoUnit;
+import java.util.List;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+
+import com.hotel.vistamar.model.Reserva;
+import com.hotel.vistamar.repository.HabitacionRepository;
+import com.hotel.vistamar.repository.ReservaRepository;
+import com.hotel.vistamar.repository.UsuarioRepository;
+
+@Controller
+@RequestMapping("/reservas")
+public class ReservaController {
+
+    private final ReservaRepository reservaRepo;
+    private final UsuarioRepository usuarioRepo;
+    private final HabitacionRepository habitacionRepo;
+
+    public ReservaController(ReservaRepository reservaRepo, UsuarioRepository usuarioRepo, HabitacionRepository habitacionRepo) {
+        this.reservaRepo = reservaRepo;
+        this.usuarioRepo = usuarioRepo;
+        this.habitacionRepo = habitacionRepo;
+    }
+
+    @GetMapping
+    public String listar(Model model){
+        List<Reserva> reservas = reservaRepo.findAll();
+        model.addAttribute("reservas", reservas);
+        return "lista";
+    }
+
+    @GetMapping("/nueva")
+    public String nuevaReserva(Model model){
+        model.addAttribute("reserva", new Reserva());
+        model.addAttribute("usuarios", usuarioRepo.findAll());
+        model.addAttribute("habitaciones", habitacionRepo.findAllByOrderByNumeroAsc());
+        return "formulario";
+    }
+
+    @PostMapping("/guardar")
+    public String guardar(@ModelAttribute Reserva reserva){
+        // Calcular total automáticamente
+        long dias = ChronoUnit.DAYS.between(reserva.getFecha_inicio(), reserva.getFecha_fin());
+        if(dias <= 0) dias = 1;
+        reserva.setTotal(dias * reserva.getHabitacion().getPrecio());
+
+        reservaRepo.save(reserva);
+        return "redirect:/reservas";
+    }
+
+    @GetMapping("/eliminar/{id}")
+    public String eliminar(@PathVariable Long id){
+        reservaRepo.deleteById(id);
+        return "redirect:/reservas";
+    }
+}

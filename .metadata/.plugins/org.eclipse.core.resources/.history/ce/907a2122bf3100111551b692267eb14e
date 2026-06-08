@@ -1,0 +1,31 @@
+package com.hotel.vistamar.service;
+
+import com.hotel.vistamar.model.Reserva;
+import com.hotel.vistamar.repository.ReservaRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class ReservaService {
+
+    @Autowired
+    private ReservaRepository reservaRepository;
+
+    public List<Reserva> obtenerTodas() {
+        return reservaRepository.findAll();
+    }
+
+    public void guardar(Reserva reserva) {
+        reservaRepository.save(reserva);
+    }
+
+    public Reserva obtenerPorId(Integer id) {
+        return reservaRepository.findById(id).orElse(null);
+    }
+
+    public void eliminar(Integer id) {
+        reservaRepository.deleteById(id);
+    }
+}

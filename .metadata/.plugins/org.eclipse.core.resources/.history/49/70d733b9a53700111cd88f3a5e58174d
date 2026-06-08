@@ -1,0 +1,65 @@
+package com.facturacion.utils;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import org.junit.jupiter.api.Test;
+
+class CalculoTest {
+
+	@Test
+	void testResta() {
+		//Preparacion (Arrange/Organizar):
+		Calculo calculos = new Calculo();
+		int numero1 = 5;
+		int numero2 = 3;
+		
+		// Ejecucion (Act/Actuar):
+		int resultado = (int) calculos.resta (numero1,numero2);
+		
+		//Verificacion (Assert/Afirmar)
+		assertEquals(2,resultado);
+	}
+
+	@Test
+	void testMultiplicacion() {
+		Calculo calculos = new Calculo();
+        int resultado = (int) calculos.multiplicacion(5, 3);
+        assertEquals(15, resultado);
+	}
+
+	@Test
+	void testDivision() {
+		  Calculo calculos = new Calculo();
+	        int resultado = (int) calculos.division(10, 5);
+	        assertEquals(2, resultado);
+	}
+	        
+	        @Test
+	        void testDivisionError() {
+	            Calculo calculos = new Calculo();
+
+	            assertThrows(ArithmeticException.class, () -> {
+	                calculos.division(10, 0);
+	            });
+	 }
+
+	        @Test
+	        void testDolarAColon() {
+	            Calculo calculos = new Calculo();
+	            double resultado = calculos.dolarAColon(10);
+	            assertEquals(87.5, resultado);
+	  }
+
+	        @Test
+	        void testColonADolar() {
+	            Calculo calculos = new Calculo();
+	            double resultado = calculos.colonADolar(87.5);
+	            System.out.println(resultado);
+	            assertEquals(0.0, resultado);
+	        }
+	        
+	        
+	        
+	}
+
+

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Nuevo Evento</title>
+</head>
+<body>
+
+<h1>Nuevo Evento</h1>
+
+<form th:action="@{/eventos/guardar}" th:object="${evento}" method="post">
+
+    <input type="hidden" th:field="*{idEvento}">
+
+    <p>Nombre:</p>
+    <input type="text" th:field="*{nombre}">
+
+    <p>Descripción:</p>
+    <textarea th:field="*{descripcion}"></textarea>
+
+    <p>Fecha:</p>
+    <input type="date" th:field="*{fecha}">
+
+    <p>Lugar:</p>
+    <input type="text" th:field="*{lugar}">
+
+    <br><br>
+    <button type="submit">Guardar</button>
+</form>
+
+<h2>Eventos tecnológicos UFG</h2>
+
+<table border="1">
+    <tr>
+        <th>Evento</th>
+        <th>Fecha</th>
+        <th>Lugar</th>
+    </tr>
+    <tr>
+        <td>Conferencia de Inteligencia Artificial</td>
+        <td>15/05/2026</td>
+        <td>Auditorio Central UFG</td>
+    </tr>
+    <tr>
+        <td>Hackathon de Desarrollo Web</td>
+        <td>28/05/2026</td>
+        <td>Laboratorio 3</td>
+    </tr>
+    <tr>
+        <td>Feria de Robótica</td>
+        <td>10/06/2026</td>
+        <td>Plaza Principal</td>
+    </tr>
+    <tr>
+        <td>Taller de Ciberseguridad</td>
+        <td>22/06/2026</td>
+        <td>Sala Multimedia</td>
+    </tr>
+    <tr>
+        <td>Seminario de Cloud Computing</td>
+        <td>05/07/2026</td>
+        <td>Aula 204</td>
+    </tr>
+</table>
+
+</body>
+</html>

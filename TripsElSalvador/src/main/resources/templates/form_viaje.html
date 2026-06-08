@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Formulario Viaje</title>
+</head>
+<body>
+
+<h1>Guardar Viaje</h1>
+
+<form th:action="@{/viajes/guardar}" th:object="${viaje}" method="post">
+
+    <input type="hidden" th:field="*{id}">
+
+    <label>Destino:</label>
+    <input type="text" th:field="*{destino}"><br>
+
+    <label>Descripción:</label>
+    <input type="text" th:field="*{descripcion}"><br>
+
+    <label>Precio:</label>
+    <input type="number" th:field="*{precio}"><br>
+
+    <label>Imagen (nombre):</label>
+    <input type="text" th:field="*{imagen}" placeholder="playa.jpg"><br>
+
+    <button type="submit">Guardar</button>
+
+</form>
+
+<a href="/viajes">Volver</a>
+
+</body>
+</html>

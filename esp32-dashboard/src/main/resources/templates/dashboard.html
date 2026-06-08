@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>ESP32 Dashboard</title>
+</head>
+<body>
+
+<h1>📡 Dashboard IoT</h1>
+
+<h2>🌡 Temperatura REAL (Internet): 
+    <span th:text="${temp}"></span> °C
+</h2>
+
+<h2>💧 Humedad REAL (Internet): 
+    <span th:text="${hum}"></span> %
+</h2>
+
+<hr>
+
+<a href="/sensores/form">Guardar en base de datos</a>
+
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Habitaciones</title>
+</head>
+<body>
+    <h1>Habitaciones</h1>
+
+    <a th:href="@{/habitaciones/nueva}">Nueva Habitación</a>
+
+    <br><br>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Número</th>
+                <th>Tipo</th>
+                <th>Precio</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="h : ${habitaciones}">
+                <td th:text="${h.id}"></td>
+                <td th:text="${h.numero}"></td>
+                <td th:text="${h.tipo}"></td>
+                <td th:text="${h.precio}"></td>
+                <td th:text="${h.estado}"></td>
+                <td>
+                    <a th:href="@{/habitaciones/editar/{id}(id=${h.id})}">Editar</a>
+                    |
+                    <a th:href="@{/habitaciones/eliminar/{id}(id=${h.id})}"
+                       onclick="return confirm('¿Desea eliminar esta habitación?')">
+                        Eliminar
+                    </a>
+                </td>
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(habitaciones)}">
+                <td colspan="6">No hay habitaciones registradas.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <br>
+
+    <a th:href="@{/}">Volver al inicio</a>
+</body>
+</html>

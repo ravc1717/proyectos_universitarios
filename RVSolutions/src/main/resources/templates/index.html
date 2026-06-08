@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>RVSolutions</title>
+
+    <!-- FUENTES -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        html{
+            scroll-behavior:smooth;
+        }
+
+        body{
+            font-family:'Roboto', sans-serif;
+            background:#05070d;
+            color:white;
+            overflow-x:hidden;
+        }
+
+        /* ===== FONDO ANIMADO ===== */
+
+        body::before{
+            content:"";
+            position:fixed;
+            width:200%;
+            height:200%;
+            background:
+            radial-gradient(circle at center,#00e1ff22,#000);
+            animation:bgMove 15s infinite linear;
+            z-index:-2;
+        }
+
+        @keyframes bgMove{
+
+            0%{
+                transform:translate(0,0);
+            }
+
+            50%{
+                transform:translate(-100px,-100px);
+            }
+
+            100%{
+                transform:translate(0,0);
+            }
+        }
+
+        /* ===== HEADER ===== */
+
+        header{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:20px 60px;
+            background:rgba(0,0,0,0.6);
+            backdrop-filter:blur(15px);
+            border-bottom:1px solid #00e1ff33;
+            position:sticky;
+            top:0;
+            z-index:1000;
+        }
+
+        header h1{
+            font-family:'Orbitron';
+            color:#00e1ff;
+            text-shadow:0 0 15px #00e1ff;
+            letter-spacing:2px;
+        }
+
+        nav a{
+            margin:0 15px;
+            text-decoration:none;
+            color:white;
+            transition:0.3s;
+            position:relative;
+            font-weight:500;
+        }
+
+        nav a::after{
+            content:"";
+            position:absolute;
+            width:0%;
+            height:2px;
+            bottom:-5px;
+            left:0;
+            background:#00e1ff;
+            transition:0.3s;
+        }
+
+        nav a:hover::after{
+            width:100%;
+        }
+
+        /* ===== HERO ===== */
+
+        main{
+            text-align:center;
+            padding:120px 20px;
+            perspective:1000px;
+        }
+
+        main h2{
+            font-size:4em;
+            font-family:'Orbitron';
+            color:#00e1ff;
+            text-shadow:0 0 25px #00e1ff;
+            animation:float 3s infinite ease-in-out;
+        }
+
+        @keyframes float{
+
+            0%,100%{
+                transform:translateY(0) rotateX(10deg);
+            }
+
+            50%{
+                transform:translateY(-15px) rotateX(10deg);
+            }
+        }
+
+        main p{
+            font-size:1.3em;
+            max-width:700px;
+            margin:25px auto;
+            opacity:0.85;
+            line-height:1.7;
+        }
+
+        .btn{
+            display:inline-block;
+            margin-top:30px;
+            padding:15px 35px;
+            background:linear-gradient(45deg,#00e1ff,#0077ff);
+            color:black;
+            border-radius:40px;
+            text-decoration:none;
+            font-weight:bold;
+            box-shadow:0 0 20px #00e1ff;
+            transition:0.3s;
+        }
+
+        .btn:hover{
+            transform:scale(1.1);
+            box-shadow:0 0 40px #00e1ff;
+        }
+
+        /* ===== SERVICIOS ===== */
+
+        .services{
+            display:flex;
+            justify-content:center;
+            gap:30px;
+            padding:80px 20px;
+            flex-wrap:wrap;
+        }
+
+        .card{
+            width:280px;
+            min-height:250px;
+            background:rgba(255,255,255,0.05);
+            border-radius:20px;
+            padding:25px;
+            backdrop-filter:blur(10px);
+            transition:0.4s;
+            transform-style:preserve-3d;
+            box-shadow:0 10px 30px #000;
+        }
+
+        .card:hover{
+            transform:rotateY(10deg) rotateX(10deg) scale(1.05);
+            background:rgba(0,225,255,0.15);
+            box-shadow:0 0 30px #00e1ff;
+        }
+
+        .card h3{
+            color:#00e1ff;
+            margin-bottom:15px;
+            font-size:1.4em;
+        }
+
+        .card p{
+            opacity:0.85;
+            line-height:1.7;
+        }
+
+        /* ===== SECCIONES ===== */
+
+        .organigrama{
+            padding:80px 20px;
+            text-align:center;
+        }
+
+        .organigrama h2{
+            font-size:2.5em;
+            color:#00e1ff;
+            margin-bottom:40px;
+            font-family:'Orbitron';
+        }
+
+        .descripcion{
+            max-width:900px;
+            margin:40px auto;
+            text-align:left;
+            padding:35px;
+            border-radius:20px;
+            background:rgba(255,255,255,0.05);
+            backdrop-filter:blur(15px);
+            box-shadow:0 0 30px #000;
+        }
+
+        .descripcion h3{
+            color:#00e1ff;
+            margin-bottom:20px;
+        }
+
+        .descripcion p{
+            margin-bottom:15px;
+            line-height:1.8;
+            opacity:0.9;
+        }
+
+        .descripcion ul{
+            margin-left:20px;
+            margin-top:20px;
+            margin-bottom:20px;
+        }
+
+        .descripcion li{
+            margin-bottom:10px;
+        }
+
+        /* ===== FOOTER ===== */
+
+        footer{
+            text-align:center;
+            padding:20px;
+            background:#000;
+            border-top:1px solid #00e1ff33;
+            margin-top:40px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- ===== HEADER ===== -->
+
+<header>
+
+    <h1>⚡ RVSolutions</h1>
+
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#tecnologia">Tecnología</a>
+        <a href="#contacto">Contacto</a>
+    </nav>
+
+</header>
+
+<!-- ===== HERO ===== -->
+
+<main id="inicio">
+
+    <h2>Innovación Digital del Futuro</h2>
+
+    <p>
+        En RVSolutions desarrollamos software futurista,
+        plataformas inteligentes y soluciones digitales
+        para empresas que quieren liderar la nueva era tecnológica.
+    </p>
+
+    <a href="#servicios" class="btn">🚀 Explorar Ahora</a>
+
+</main>
+
+<!-- ===== SERVICIOS ===== -->
+
+<section class="services" id="servicios">
+
+    <div class="card">
+
+        <h3>💻 Desarrollo Web</h3>
+
+        <p>
+            Creamos aplicaciones empresariales modernas,
+            rápidas y escalables utilizando tecnologías
+            avanzadas como Java y Spring Boot.
+        </p>
+
+    </div>
+
+    <div class="card">
+
+        <h3>☁ Cloud Computing</h3>
+
+        <p>
+            Diseñamos soluciones en la nube para mejorar
+            infraestructura, rendimiento y seguridad empresarial.
+        </p>
+
+    </div>
+
+    <div class="card">
+
+        <h3>🔐 Ciberseguridad</h3>
+
+        <p>
+            Implementamos protección avanzada de datos,
+            monitoreo inteligente y seguridad informática.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- ===== TECNOLOGÍA ===== -->
+
+<section class="organigrama" id="tecnologia">
+
+    <h2>🚀 Tecnología Empresarial</h2>
+
+    <div class="descripcion">
+
+        <h3>Innovación y Arquitectura Digital</h3>
+
+        <p>
+            RVSolutions desarrolla soluciones tecnológicas
+            enfocadas en innovación empresarial, automatización
+            y transformación digital.
+        </p>
+
+        <p>
+            Nuestro ecosistema tecnológico integra herramientas modernas
+            para construir plataformas rápidas, seguras y escalables.
+        </p>
+
+        <ul>
+            <li>✔ Sistemas Web Inteligentes</li>
+            <li>✔ APIs REST Profesionales</li>
+            <li>✔ Arquitectura Empresarial</li>
+            <li>✔ Integración Cloud</li>
+            <li>✔ Seguridad Informática</li>
+            <li>✔ Interfaces Modernas UI/UX</li>
+            <li>✔ Optimización de Bases de Datos</li>
+        </ul>
+
+        <p>
+            Utilizamos tecnologías modernas como Java,
+            Spring Boot, Thymeleaf y arquitecturas escalables.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- ===== CONTACTO ===== -->
+
+<section class="organigrama" id="contacto">
+
+    <h2>📡 Contacto Profesional</h2>
+
+    <div class="descripcion">
+
+        <h3>Ing. Rodrigo Augusto Valdez Campos</h3>
+
+        <p>
+            CEO & CIO de RVSolutions
+        </p>
+
+        <p>
+            Ingeniero orientado al desarrollo de soluciones tecnológicas,
+            arquitectura de software y sistemas empresariales futuristas.
+        </p>
+
+        <p>
+            Especializado en desarrollo backend con Java y Spring Boot,
+            diseño de plataformas inteligentes y transformación digital.
+        </p>
+
+        <hr style="margin:20px 0; border:1px solid #00e1ff33;">
+
+        <p><strong>📱 Contacto:</strong> 7986-9187</p>
+
+        <p><strong>📍 Ubicación:</strong> San Salvador, El Salvador</p>
+
+        <p><strong>🏢 Empresa:</strong> RVSolutions</p>
+
+    </div>
+
+</section>
+
+<!-- ===== FOOTER ===== -->
+
+<footer>
+    ⚡ 2026 RVSolutions | Tecnología • Innovación • Futuro 🚀
+</footer>
+
+</body>
+
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Registro Tecnológico</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: white;
+        }
+
+        .container {
+            width: 80%;
+            margin: auto;
+            margin-top: 40px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #00e6e6;
+        }
+
+        form {
+            background: rgba(0,0,0,0.7);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 0 20px #00e6e6;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 6px;
+            border: none;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 12px;
+            width: 100%;
+            background: #00e6e6;
+            border: none;
+            color: black;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #00b3b3;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 30px;
+            border-collapse: collapse;
+            background: rgba(0,0,0,0.7);
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid #00e6e6;
+            text-align: center;
+        }
+
+        th {
+            background: #00e6e6;
+            color: black;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>💻 Registro de Participantes</h1>
+
+    <form th:action="@{/participantes}" th:object="${participante}" method="post">
+
+        <input type="text" th:field="*{nombre}" placeholder="Nombre" required>
+        <input type="email" th:field="*{correo}" placeholder="Correo" required>
+
+        <select th:field="*{curso}" required>
+            <option value="">Seleccione un curso</option>
+
+            <option value="Programación Web">
+                Programación Web 👨‍🏫 Carlos Martínez ⏰ 08-10 🏫 CC1
+            </option>
+
+            <option value="Inteligencia Artificial">
+                IA 👩‍🏫 Ana López ⏰ 10-12 🏫 CC2
+            </option>
+
+            <option value="Ciberseguridad">
+                Ciberseguridad 👨‍🏫 José García ⏰ 12-14 🏫 CC3
+            </option>
+
+            <option value="Bases de Datos">
+                BD 👩‍🏫 María González ⏰ 14-16 🏫 CC4
+            </option>
+
+            <option value="IoT">
+                IoT 👨‍🏫 Luis Hernández ⏰ 15-17 🏫 CC5
+            </option>
+        </select>
+
+        <button type="submit">Guardar</button>
+
+    </form>
+
+    <h1>📋 Participantes</h1>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Correo</th>
+            <th>Curso</th>
+        </tr>
+
+        <tr th:each="p : ${participantes}">
+            <td th:text="${p.id}"></td>
+            <td th:text="${p.nombre}"></td>
+            <td th:text="${p.correo}"></td>
+            <td th:text="${p.curso}"></td>
+        </tr>
+    </table>
+
+</div>
+
+</body>
+</html>

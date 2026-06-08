@@ -1,0 +1,12 @@
+# Conexión a MySQL
+spring.datasource.url=jdbc:mysql://localhost:3306/hotel_vista_mar?useSSL=false&serverTimezone=UTC
+spring.datasource.username=root
+spring.datasource.password=
+
+# Hibernate
+spring.jpa.show-sql=true
+spring.jpa.hibernate.ddl-auto=create  # crear tablas desde cero, borra datos existentes
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.MySQL8Dialect
+
+# Puerto del servidor
+server.port=8080

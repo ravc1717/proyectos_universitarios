@@ -1,0 +1,194 @@
+# templates/eventos/lista.html
+
+```html
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Eventos Tecnológicos</title>
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+
+    <style>
+        body{
+            background: linear-gradient(135deg,#0f172a,#1e293b);
+            color:white;
+            min-height:100vh;
+        }
+
+        .contenedor{
+            margin-top:50px;
+        }
+
+        .card-principal{
+            background:#111827;
+            border:none;
+            border-radius:20px;
+            box-shadow:0 0 25px rgba(0,0,0,0.4);
+        }
+
+        .table{
+            color:white;
+        }
+
+        .table thead{
+            background:#2563eb;
+        }
+
+        .btn-nuevo{
+            border-radius:12px;
+            padding:10px 20px;
+            font-weight:bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container contenedor">
+
+    <div class="card card-principal p-4">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h1 class="fw-bold">Eventos Tecnológicos</h1>
+                <p class="text-light">Universidad Francisco Gavidia</p>
+            </div>
+
+            <a th:href="@{/eventos/nuevo}" class="btn btn-primary btn-nuevo">
+                + Nuevo Evento
+            </a>
+        </div>
+
+        <div th:if="${#lists.isEmpty(listaEventos)}" class="alert alert-warning text-center">
+            No hay eventos registrados todavía.
+        </div>
+
+        <div class="table-responsive" th:if="${!#lists.isEmpty(listaEventos)}">
+            <table class="table table-dark table-hover table-bordered align-middle text-center">
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Descripción</th>
+                    <th>Fecha</th>
+                    <th>Lugar</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:each="evento : ${listaEventos}">
+                    <td th:text="${evento.idEvento}"></td>
+                    <td th:text="${evento.nombre}"></td>
+                    <td th:text="${evento.descripcion}"></td>
+                    <td th:text="${evento.fecha}"></td>
+                    <td th:text="${evento.lugar}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
+```
+
+---
+
+# templates/eventos/formulario.html
+
+```html
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Nuevo Evento</title>
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+
+    <style>
+        body{
+            background: linear-gradient(135deg,#0f172a,#1e293b);
+            min-height:100vh;
+            color:white;
+        }
+
+        .contenedor{
+            margin-top:60px;
+            max-width:700px;
+        }
+
+        .card-formulario{
+            background:#111827;
+            border:none;
+            border-radius:20px;
+            box-shadow:0 0 25px rgba(0,0,0,0.4);
+        }
+
+        .form-control{
+            border-radius:12px;
+            padding:12px;
+        }
+
+        .btn-guardar{
+            border-radius:12px;
+            padding:12px;
+            font-weight:bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container contenedor">
+
+    <div class="card card-formulario p-4">
+
+        <h1 class="text-center mb-4">Nuevo Evento</h1>
+
+        <form th:action="@{/eventos/guardar}" th:object="${evento}" method="post">
+
+            <input type="hidden" th:field="*{idEvento}">
+
+            <div class="mb-3">
+                <label class="form-label">Nombre del Evento</label>
+                <input type="text" th:field="*{nombre}" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Descripción</label>
+                <textarea th:field="*{descripcion}" class="form-control" rows="4" required></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Fecha</label>
+                <input type="date" th:field="*{fecha}" class="form-control" required>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">Lugar</label>
+                <input type="text" th:field="*{lugar}" class="form-control" required>
+            </div>
+
+            <div class="d-grid gap-2">
+                <button type="submit" class="btn btn-success btn-guardar">
+                    Guardar Evento
+                </button>
+
+                <a th:href="@{/eventos}" class="btn btn-outline-light">
+                    Volver
+                </a>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>
+```

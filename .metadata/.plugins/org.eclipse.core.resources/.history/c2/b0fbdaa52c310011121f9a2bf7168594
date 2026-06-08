@@ -1,0 +1,23 @@
+package com.UFG.SistemaEventosUFG.model;
+
+import jakarta.persistence.*;
+
+@Entity
+@Table(name="asistencia")
+public class Asistencia {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id_asistencia;
+
+    private Long id_registro;
+    private String fecha_asistencia;
+    private String estado_asistencia;
+	public Long getId_registro() {
+		return id_registro;
+	}
+	public void setId_registro(Long id_registro) {
+		this.id_registro = id_registro;
+	}
+
+}

@@ -1,0 +1,22 @@
+package com.hotel.vistamar.repository;
+
+import java.util.List;
+import java.util.Optional;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.hotel.vistamar.model.Habitacion;
+
+public interface HabitacionRepository extends JpaRepository<Habitacion, Long> {
+    List<Habitacion> findAllByOrderByNumeroAsc();
+
+	Optional<Habitacion> findById(Integer id);
+
+	boolean exists(Integer id);
+
+	void deleteById(Integer id);
+
+	boolean existsById(Integer id);
+
+	void delete(Integer id);
+}

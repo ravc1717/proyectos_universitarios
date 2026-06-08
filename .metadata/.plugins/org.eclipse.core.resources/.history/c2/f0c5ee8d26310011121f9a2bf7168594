@@ -1,0 +1,302 @@
+# Solución para `/participantes` y selector de eventos en participantes
+
+El error 404:
+
+```text
+No static resource participantes
+```
+
+significa que no existe un controlador con la ruta:
+
+```java
+@GetMapping("/participantes")
+```
+
+Debes crear el controlador de participantes y además relacionarlo con los eventos.
+
+---
+
+# 1. Entidad Evento
+
+```java
+package com.UFG.SistemaEventosUFG.model;
+
+import jakarta.persistence.*;
+import java.time.LocalDate;
+
+@Entity
+public class Evento {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String nombre;
+    private String materia;
+    private String profesor;
+    private String horario;
+    private String aula;
+    private LocalDate fecha;
+
+    // getters y setters
+}
+```
+
+---
+
+# 2. Entidad Participante
+
+```java
+package com.UFG.SistemaEventosUFG.model;
+
+import jakarta.persistence.*;
+
+@Entity
+public class Participante {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String nombre;
+    private String correo;
+    private String telefono;
+
+    @ManyToOne
+    @JoinColumn(name = "evento_id")
+    private Evento evento;
+
+    // getters y setters
+}
+```
+
+---
+
+# 3. Repositorios
+
+```java
+package com.UFG.SistemaEventosUFG.repository;
+
+import com.UFG.SistemaEventosUFG.model.Evento;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface EventoRepository extends JpaRepository<Evento, Long> {
+}
+```
+
+```java
+package com.UFG.SistemaEventosUFG.repository;
+
+import com.UFG.SistemaEventosUFG.model.Participante;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface ParticipanteRepository extends JpaRepository<Participante, Long> {
+}
+```
+
+---
+
+# 4. Controlador Participante
+
+```java
+package com.UFG.SistemaEventosUFG.controller;
+
+import com.UFG.SistemaEventosUFG.model.Participante;
+import com.UFG.SistemaEventosUFG.repository.EventoRepository;
+import com.UFG.SistemaEventosUFG.repository.ParticipanteRepository;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.*;
+
+@Controller
+@RequestMapping("/participantes")
+public class ParticipanteController {
+
+    private final ParticipanteRepository participanteRepository;
+    private final EventoRepository eventoRepository;
+
+    public ParticipanteController(ParticipanteRepository participanteRepository,
+                                  EventoRepository eventoRepository) {
+        this.participanteRepository = participanteRepository;
+        this.eventoRepository = eventoRepository;
+    }
+
+    @GetMapping
+    public String listar(Model model) {
+        model.addAttribute("participantes", participanteRepository.findAll());
+        return "participantes/lista";
+    }
+
+    @GetMapping("/nuevo")
+    public String nuevo(Model model) {
+        model.addAttribute("participante", new Participante());
+        model.addAttribute("eventos", eventoRepository.findAll());
+        return "participantes/formulario";
+    }
+
+    @PostMapping("/guardar")
+    public String guardar(@ModelAttribute Participante participante) {
+        participanteRepository.save(participante);
+        return "redirect:/participantes";
+    }
+}
+```
+
+---
+
+# 5. Archivo `templates/participantes/formulario.html`
+
+Este formulario mostrará las 5 opciones del evento con toda su información.
+
+```html
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Registrar Participante</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+    <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-header bg-primary text-white rounded-top-4">
+            <h2 class="mb-0">Registrar Participante</h2>
+        </div>
+
+        <div class="card-body p-4">
+            <form th:action="@{/participantes/guardar}" th:object="${participante}" method="post">
+
+                <div class="mb-3">
+                    <label class="form-label">Nombre</label>
+                    <input type="text" th:field="*{nombre}" class="form-control" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Correo</label>
+                    <input type="email" th:field="*{correo}" class="form-control" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Teléfono</label>
+                    <input type="text" th:field="*{telefono}" class="form-control" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Evento / Materia</label>
+
+                    <select th:field="*{evento}" class="form-select" required>
+                        <option value="">Seleccione un evento</option>
+                        <option th:each="evento : ${eventos}"
+                                th:value="${evento.id}"
+                                th:text="${evento.nombre + ' | ' + evento.materia + ' | Prof. ' + evento.profesor + ' | ' + evento.horario + ' | Aula ' + evento.aula + ' | ' + evento.fecha}">
+                        </option>
+                    </select>
+                </div>
+
+                <div class="d-flex justify-content-between mt-4">
+                    <a th:href="@{/participantes}" class="btn btn-secondary rounded-3">Volver</a>
+                    <button type="submit" class="btn btn-primary rounded-3">Guardar Participante</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
+```
+
+---
+
+# 6. Lista de participantes `templates/participantes/lista.html`
+
+```html
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Participantes</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="fw-bold">Participantes</h1>
+        <a th:href="@{/participantes/nuevo}" class="btn btn-success">Nuevo Participante</a>
+    </div>
+
+    <div class="card shadow border-0 rounded-4">
+        <div class="card-body p-0">
+            <table class="table table-hover table-bordered mb-0">
+                <thead class="table-dark text-center">
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Correo</th>
+                        <th>Teléfono</th>
+                        <th>Evento</th>
+                        <th>Materia</th>
+                        <th>Profesor</th>
+                        <th>Horario</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="p : ${participantes}">
+                        <td th:text="${p.id}"></td>
+                        <td th:text="${p.nombre}"></td>
+                        <td th:text="${p.correo}"></td>
+                        <td th:text="${p.telefono}"></td>
+                        <td th:text="${p.evento.nombre}"></td>
+                        <td th:text="${p.evento.materia}"></td>
+                        <td th:text="${p.evento.profesor}"></td>
+                        <td th:text="${p.evento.horario}"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
+```
+
+---
+
+# 7. Insertar automáticamente los 5 eventos
+
+Pon esto una sola vez en MySQL:
+
+```sql
+INSERT INTO evento(nombre, materia, profesor, horario, aula, fecha) VALUES
+('Introducción a la Inteligencia Artificial', 'Fundamentos de Inteligencia Artificial', 'María Fernanda López Rivera', '8:00 AM - 10:00 AM', 'A1-2', '2026-04-11'),
+('Desarrollo Web Moderno con Spring Boot', 'Programación Web Avanzada', 'Carlos Eduardo Martínez Pérez', '10:00 AM - 12:00 PM', 'A11-12', '2026-04-11'),
+('Ciberseguridad y Protección de Redes', 'Seguridad Informática', 'Ana Gabriela Hernández Castro', '12:00 PM - 2:00 PM', 'A21-22', '2026-04-11'),
+('Programación de Aplicaciones Móviles', 'Desarrollo de Apps Android', 'José Ricardo Alvarado Gómez', '2:00 PM - 4:00 PM', 'A31-32', '2026-04-11'),
+('Robótica y Automatización Industrial', 'Automatización y Robótica', 'Patricia Elena Ramírez Duarte', '4:00 PM - 5:00 PM', 'A41-42', '2026-04-11');
+```
+
+---
+
+# 8. Importante en `application.properties`
+
+```properties
+spring.jpa.hibernate.ddl-auto=update
+```
+
+para que Spring cree automáticamente la tabla `evento` y `participante`.
+
+Después de eso, abre:
+
+```text
+http://localhost:8080/participantes
+```
+
+Luego entra a:
+
+```text
+http://localhost:8080/participantes/nuevo
+```
+
+y ya podrás seleccionar cualquiera de los 5 eventos en el combo desplegable.

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename resource &apos;Sistema_Hotelero_VistaMar/src/main/resources/templates/formReserva.html&apos; to &apos;.html&apos;" description="Rename resource &apos;formReserva.html&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="src/main/resources/templates/formReserva.html" name=".html" stamp="1777582244238" updateReferences="true"/>
+</session>

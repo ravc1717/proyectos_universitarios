@@ -1,0 +1,9 @@
+package com.hotel.vistamar.repository;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import java.util.List;
+import com.hotel.vistamar.model.Habitacion;
+
+public interface HabitacionRepository extends JpaRepository<Habitacion, Integer> {
+    List<Habitacion> findAllByOrderByNumeroAsc();
+}

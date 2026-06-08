@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Nuevo Evento</title>
+</head>
+<body>
+
+<h1>Nuevo Evento</h1>
+
+<form th:action="@{/eventos/guardar}" th:object="${evento}" method="post">
+
+    Nombre:
+    <input type="text" th:field="*{nombre}" />
+    <br><br>
+
+    <button type="submit">Guardar</button>
+
+</form>
+
+<a th:href="@{/eventos}">Volver</a>
+
+</body>
+</html>

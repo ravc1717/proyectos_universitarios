@@ -1,0 +1,41 @@
+package com.hotel.vistamar.service;
+
+import com.hotel.vistamar.model.Habitacion;
+import com.hotel.vistamar.repository.HabitacionRepository;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.Optional;
+
+@Service
+public class HabitacionService {
+
+    private final HabitacionRepository habitacionRepository;
+
+    public HabitacionService(HabitacionRepository habitacionRepository) {
+        this.habitacionRepository = habitacionRepository;
+    }
+
+    // Listar todas las habitaciones
+    public List<Habitacion> listarHabitaciones() {
+        return habitacionRepository.findAll();
+    }
+
+    // Obtener habitación por ID
+    public Optional<Habitacion> obtenerPorId(Integer id) {
+        return habitacionRepository.findById(id);
+    }
+
+    // Guardar o actualizar una habitación
+    public Habitacion guardar(Habitacion habitacion) {
+        return habitacionRepository.save(habitacion);
+    }
+
+    // Eliminar habitación por ID
+    public void eliminarPorId(Integer id) {
+        // Solo elimina si existe
+        if(habitacionRepository.exists(id)){
+            habitacionRepository.deleteById(id);
+        }
+    }
+}

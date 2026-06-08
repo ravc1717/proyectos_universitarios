@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+            <input type="date" th:field="*{fecha}" required>
+
+            <label>Lugar:</label>
+            <input type="text" th:field="*{lugar}" required>
+
+            <div class="botones">
+                <button type="submit" class="guardar">Guardar</button>
+                <a th:href="@{/eventos}" class="cancelar">Cancelar</a>
+            </div>
+
+        </form>
+    </div>
+
+    <!-- LISTA DE EVENTOS TECNOLÓGICOS -->
+    <div class="panel-eventos">
+        <h2>Próximos Eventos Tecnológicos UFG</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Evento</th>
+                    <th>Fecha</th>
+                    <th>Lugar</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Conferencia de Inteligencia Artificial y Machine Learning</td>
+                    <td class="fecha">15/05/2026</td>
+                    <td>Auditorio Central UFG</td>
+                </tr>
+                <tr>
+                    <td>Hackathon de Desarrollo Web y Apps</td>
+                    <td class="fecha">28/05/2026</td>
+                    <td>Laboratorio de Informática 3</td>
+                </tr>
+                <tr>
+                    <td>Feria de Innovación Tecnológica y Robótica</td>
+                    <td class="fecha">10/06/2026</td>
+                    <td>Plaza Principal UFG</td>
+                </tr>
+                <tr>
+                    <td>Taller de Ciberseguridad y Ethical Hacking</td>
+                    <td class="fecha">22/06/2026</td>
+                    <td>Sala Multimedia UFG</td>
+                </tr>
+                <tr>
+                    <td>Seminario de Bases de Datos y Cloud Computing</td>
+                    <td class="fecha">05/07/2026</td>
+                    <td>Edificio de Ingeniería, Aula 204</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>

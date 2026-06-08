@@ -1,0 +1,106 @@
+package com.UFG.SistemaEventosUFG.model;
+
+import jakarta.persistence.*;
+import java.time.LocalDate;
+
+@Entity
+@Table(name = "evento")
+public class Evento {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(name = "evento_tecnologico", nullable = false, length = 150)
+    private String eventoTecnologico;
+
+    @Column(nullable = false, length = 150)
+    private String materia;
+
+    @Column(nullable = false, length = 150)
+    private String profesor;
+
+    @Column(nullable = false, length = 100)
+    private String horario;
+
+    @Column(nullable = false, length = 20)
+    private String aula;
+
+    @Column(nullable = false)
+    private LocalDate fecha;
+
+    public Evento() {
+    }
+
+    public Evento(Long id, String eventoTecnologico, String materia,
+                  String profesor, String horario, String aula, LocalDate fecha) {
+        this.id = id;
+        this.eventoTecnologico = eventoTecnologico;
+        this.materia = materia;
+        this.profesor = profesor;
+        this.horario = horario;
+        this.aula = aula;
+        this.fecha = fecha;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getEventoTecnologico() {
+        return eventoTecnologico;
+    }
+
+    public void setEventoTecnologico(String eventoTecnologico) {
+        this.eventoTecnologico = eventoTecnologico;
+    }
+
+    public String getMateria() {
+        return materia;
+    }
+
+    public void setMateria(String materia) {
+        this.materia = materia;
+    }
+
+    public String getProfesor() {
+        return profesor;
+    }
+
+    public void setProfesor(String profesor) {
+        this.profesor = profesor;
+    }
+
+    public String getHorario() {
+        return horario;
+    }
+
+    public void setHorario(String horario) {
+        this.horario = horario;
+    }
+
+    public String getAula() {
+        return aula;
+    }
+
+    public void setAula(String aula) {
+        this.aula = aula;
+    }
+
+    public LocalDate getFecha() {
+        return fecha;
+    }
+
+    public void setFecha(LocalDate fecha) {
+        this.fecha = fecha;
+    }
+
+    @Override
+    public String toString() {
+        return eventoTecnologico + " - " + materia;
+    }
+}

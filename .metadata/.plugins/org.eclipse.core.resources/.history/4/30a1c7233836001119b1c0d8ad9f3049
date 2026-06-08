@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Participantes</title>
+</head>
+<body>
+
+<h2>Lista de Participantes</h2>
+
+<a href="/participantes/nuevo">➕ Nuevo Participante</a>
+
+<br><br>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Correo</th>
+        <th>Teléfono</th>
+        <th>Evento</th>
+    </tr>
+
+    <tr th:each="p : ${participantes}">
+        <td th:text="${p.id}"></td>
+        <td th:text="${p.nombreCompleto}"></td>
+        <td th:text="${p.correo}"></td>
+        <td th:text="${p.telefono}"></td>
+        <td th:text="${p.evento.nombreEvento}"></td>
+    </tr>
+</table>
+
+</body>
+</html>

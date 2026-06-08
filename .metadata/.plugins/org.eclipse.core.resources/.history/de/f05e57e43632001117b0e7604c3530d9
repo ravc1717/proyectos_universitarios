@@ -1,0 +1,82 @@
+package com.hotel.vistamar.controller;
+
+import com.hotel.vistamar.model.Habitacion;
+import com.hotel.vistamar.model.Reserva;
+import com.hotel.vistamar.repository.HabitacionRepository;
+import com.hotel.vistamar.repository.ReservaRepository;
+import com.hotel.vistamar.repository.UsuarioRepository;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.*;
+
+import java.time.temporal.ChronoUnit;
+
+@Controller
+@RequestMapping("/reservas")
+public class ReservaController {
+
+    private final ReservaRepository reservaRepository;
+    private final UsuarioRepository usuarioRepository;
+    private final HabitacionRepository habitacionRepository;
+
+    public ReservaController(
+            ReservaRepository reservaRepository,
+            UsuarioRepository usuarioRepository,
+            HabitacionRepository habitacionRepository) {
+
+        this.reservaRepository = reservaRepository;
+        this.usuarioRepository = usuarioRepository;
+        this.habitacionRepository = habitacionRepository;
+    }
+
+    @GetMapping
+    public String listarReservas(Model model) {
+        model.addAttribute("reservas", reservaRepository.findAll());
+        return "lista";
+    }
+
+    @GetMapping("/nueva")
+    public String nuevaReserva(Model model) {
+        model.addAttribute("reserva", new Reserva());
+        model.addAttribute("usuarios", usuarioRepository.findAll());
+        model.addAttribute("habitaciones", habitacionRepository.findAll());
+
+        return "formulario";
+    }
+
+    @PostMapping("/guardar")
+    public String guardarReserva(@ModelAttribute Reserva reserva) {
+
+        if (reserva.getFecha_inicio() != null &&
+            reserva.getFecha_fin() != null &&
+            reserva.getHabitacion() != null) {
+
+            Habitacion habitacion = habitacionRepository
+                    .findById(reserva.getHabitacion().getId())
+                    .orElse(null);
+
+            if (habitacion != null) {
+                long dias = ChronoUnit.DAYS.between(
+                        reserva.getFecha_inicio(),
+                        reserva.getFecha_fin()
+                );
+
+                if (dias <= 0) {
+                    dias = 1;
+                }
+
+                reserva.setHabitacion(habitacion);
+                reserva.setTotal(habitacion.getPrecio() * dias);
+            }
+        }
+
+        reservaRepository.save(reserva);
+        return "redirect:/reservas";
+    }
+
+    @GetMapping("/eliminar/{id}")
+    public String eliminarReserva(@PathVariable Long id) {
+        reservaRepository.deleteById(id);
+        return "redirect:/reservas";
+    }
+}

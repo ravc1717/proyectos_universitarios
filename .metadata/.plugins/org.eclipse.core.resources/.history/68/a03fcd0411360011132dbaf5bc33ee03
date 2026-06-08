@@ -1,0 +1,43 @@
+package com.UFG.SistemaEventosUFG.controller;
+
+import com.UFG.SistemaEventosUFG.model.Organizador;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.ArrayList;
+import java.util.List;
+
+@Controller
+@RequestMapping("/organizadores") // 🔥 base de la ruta
+public class OrganizadorController {
+
+    List<Organizador> lista = new ArrayList<>();
+
+    // 📌 VER LISTA (lista.html)
+    @GetMapping
+    public String listar(Model model) {
+        model.addAttribute("organizadores", lista);
+        return "organizador/lista";
+    }
+
+    // 📌 ABRIR FORMULARIO (formulario.html)
+    @GetMapping("/nuevo")
+    public String nuevo(Model model) {
+        model.addAttribute("organizador", new Organizador());
+        return "organizador/formulario";
+    }
+
+    // 📌 GUARDAR DATOS
+    @PostMapping("/guardar")
+    public String guardar(@ModelAttribute Organizador org) {
+        lista.add(org);
+        return "redirect:/organizadores";
+    }
+
+    // 🔁 OPCIONAL (para que /organizador funcione)
+    @GetMapping("/organizador")
+    public String redireccionar() {
+        return "redirect:/organizadores";
+    }
+}

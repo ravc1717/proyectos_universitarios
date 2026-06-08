@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>EcoVida PRO</title>
+    <style>
+        body { font-family: Arial; background:#f4f4f4; padding:20px; }
+
+        .container { display:flex; gap:20px; }
+
+        .form, .productos, .carrito {
+            background:white;
+            padding:20px;
+            border-radius:10px;
+            flex:1;
+        }
+
+        .producto-card {
+            border:1px solid #ddd;
+            padding:10px;
+            margin:10px 0;
+            border-radius:10px;
+        }
+
+        img {
+            width:100%;
+            height:150px;
+            object-fit:cover;
+            border-radius:10px;
+        }
+
+        button {
+            background:green;
+            color:white;
+            border:none;
+            padding:8px;
+            border-radius:5px;
+            cursor:pointer;
+        }
+
+        .danger {
+            background:red;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>🌿 EcoVida PRO - Tienda</h1>
+
+<div class="container">
+
+    <!-- FORMULARIO -->
+    <div class="form">
+        <h3>➕ Nuevo Producto</h3>
+
+        <form action="/guardar" method="post" th:object="${producto}">
+            <input type="text" placeholder="Nombre" th:field="*{nombre}" required><br><br>
+
+            <input type="text" placeholder="Descripción" th:field="*{descripcion}" required><br><br>
+
+            <input type="number" placeholder="Precio" th:field="*{precio}" required><br><br>
+
+            <input type="number" placeholder="Stock" th:field="*{stock}" required><br><br>
+
+            <input type="text" placeholder="URL Imagen" th:field="*{imagen}" required><br><br>
+
+            <button type="submit">Guardar</button>
+        </form>
+    </div>
+
+    <!-- PRODUCTOS -->
+    <div class="productos">
+        <h3>🛍 Productos</h3>
+
+        <div th:each="p : ${productos}" class="producto-card">
+
+            <img th:src="${p.imagen}" alt="img">
+
+            <h4 th:text="${p.nombre}"></h4>
+            <p th:text="${p.descripcion}"></p>
+            <p>💲<span th:text="${p.precio}"></span></p>
+            <p>Stock: <span th:text="${p.stock}"></span></p>
+
+            <a th:href="@{'/agregar/' + ${p.id}}">
+                <button>🛒 Agregar</button>
+            </a>
+
+        </div>
+    </div>
+
+    <!-- CARRITO -->
+    <div class="carrito">
+        <h3>🛒 Carrito</h3>
+
+        <div th:each="c : ${carrito}">
+            <p th:text="${c.nombre}"></p>
+        </div>
+
+        <h3>Total: $<span th:text="${total}"></span></h3>
+
+        <a href="/vaciar">
+            <button class="danger">Vaciar carrito</button>
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>

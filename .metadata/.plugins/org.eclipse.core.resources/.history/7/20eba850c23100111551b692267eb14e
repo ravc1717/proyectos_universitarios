@@ -1,0 +1,8 @@
+package com.hotel.vistamar.repository;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import com.hotel.vistamar.model.Habitacion;
+
+public interface HabitacionRepository extends JpaRepository<Habitacion, Integer> {
+    // No necesitas métodos extra, deleteById ya existe por defecto
+}

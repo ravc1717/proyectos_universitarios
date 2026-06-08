@@ -1,0 +1,23 @@
+package com.UFG.SistemaEventosUFG.controller;
+
+import com.UFG.SistemaEventosUFG.model.CategoriaEvento;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+
+@Controller
+public class EventoController {
+
+    @GetMapping("/categoriaevento")
+    public String lista() {
+        return "categoria_evento/lista";
+    }
+
+    @GetMapping("/categoriaevento/nuevo")
+    public String nuevo(Model model) {
+
+        model.addAttribute("categoria", new CategoriaEvento());
+
+        return "categoria_evento/formulario";
+    }
+}

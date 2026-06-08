@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Participantes</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body style="background:#0f172a; color:white;">
+
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Participantes</h2>
+        <a href="/participantes/nuevo" class="btn btn-success">Nuevo Participante</a>
+    </div>
+
+    <table class="table table-dark table-hover text-center align-middle">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Correo</th>
+                <th>Teléfono</th>
+                <th>Evento</th>
+                <th>Horario</th>
+                <th>Aula</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="participante : ${participantes}">
+                <td th:text="${participante.id}"></td>
+                <td th:text="${participante.nombre}"></td>
+                <td th:text="${participante.correo}"></td>
+                <td th:text="${participante.telefono}"></td>
+                <td th:text="${participante.evento.eventoTecnologico}"></td>
+                <td th:text="${participante.evento.horario}"></td>
+                <td th:text="${participante.evento.aula}"></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>

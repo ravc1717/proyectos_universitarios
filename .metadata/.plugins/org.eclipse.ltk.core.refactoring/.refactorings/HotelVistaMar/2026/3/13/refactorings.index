@@ -1,0 +1,14 @@
+1774552059741	Rename type 'UsuarioController'
+1774552091304	Rename type 'Usuario'
+1774552144602	Rename type 'UsuarioRepository'
+1774552209470	Rename type 'UsuarioService'
+1774573550165	Delete element
+1774574991587	Delete element
+1774576013483	Delete element
+1774576312162	Delete element
+1774668093908	Rename resource 'Habitaciones_tipos.html'
+1774675325349	Inline local variable 'numero'
+1774675333215	Convert local variable 'tipo' to field
+1774682568038	Delete element
+1774745323026	Infer generic type arguments
+1774745682799	Delete element

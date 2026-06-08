@@ -1,0 +1,14 @@
+package com.UFG.SistemaEventosUFG.repository;
+
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+public class OrganizadorRepositoryTest {
+
+    @Test
+    void testClassExists() {
+        CertificadoRepository repo = new CertificadoRepository();
+        assertNotNull(repo);
+    }
+}

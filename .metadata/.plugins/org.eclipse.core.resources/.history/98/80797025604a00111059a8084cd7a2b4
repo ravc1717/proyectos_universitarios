@@ -1,0 +1,144 @@
+package com.vistamar.hotelvistamar.service;
+
+import com.vistamar.hotelvistamar.model.Reserva;
+import com.vistamar.hotelvistamar.repository.ReservaRepository;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import org.mockito.*;
+
+import java.util.Arrays;
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+class ReservaServiceTest {
+
+    @Mock
+    private ReservaRepository reservaRepository;
+
+    @InjectMocks
+    private ReservaService reservaService;
+
+    @BeforeEach
+    void setUp() {
+
+        MockitoAnnotations.openMocks(this);
+    }
+
+    @Test
+    void testListarTodasConDatos() {
+
+        Reserva r1 = new Reserva();
+        Reserva r2 = new Reserva();
+
+        when(reservaRepository.findAll())
+                .thenReturn(Arrays.asList(r1, r2));
+
+        List<Reserva> lista = reservaService.listarTodas();
+
+        assertNotNull(lista);
+        assertEquals(2, lista.size());
+
+        verify(reservaRepository).findAll();
+    }
+
+    @Test
+    void testListarTodasVacio() {
+
+        when(reservaRepository.findAll())
+                .thenReturn(List.of());
+
+        List<Reserva> lista = reservaService.listarTodas();
+
+        assertTrue(lista.isEmpty());
+    }
+
+    @Test
+    void testGuardarReserva() {
+
+        Reserva reserva = new Reserva();
+
+        when(reservaRepository.save(reserva))
+                .thenReturn(reserva);
+
+        Reserva resultado = reservaService.guardar(reserva);
+
+        assertEquals(reserva, resultado);
+
+        verify(reservaRepository).save(reserva);
+    }
+
+    @Test
+    void testGuardarNull() {
+
+        when(reservaRepository.save(null))
+                .thenReturn(null);
+
+        Reserva resultado = reservaService.guardar(null);
+
+        assertNull(resultado);
+    }
+
+    @Test
+    void testEliminar() {
+
+        Long id = 1L;
+
+        reservaService.eliminar(id);
+
+        verify(reservaRepository).deleteById(id);
+    }
+
+    @Test
+    void testEliminarNull() {
+
+        reservaService.eliminar(null);
+
+        verify(reservaRepository).deleteById(null);
+    }
+
+    @Test
+    void testEliminarException() {
+
+        Long id = 1L;
+
+        doThrow(new RuntimeException("Error"))
+                .when(reservaRepository).deleteById(id);
+
+        assertThrows(RuntimeException.class, () -> {
+            reservaService.eliminar(id);
+        });
+    }
+
+    @Test
+    void testGuardarConCaptor() {
+
+        Reserva reserva = new Reserva();
+
+        ArgumentCaptor<Reserva> captor =
+                ArgumentCaptor.forClass(Reserva.class);
+
+        when(reservaRepository.save(any()))
+                .thenReturn(reserva);
+
+        reservaService.guardar(reserva);
+
+        verify(reservaRepository).save(captor.capture());
+
+        assertEquals(reserva, captor.getValue());
+    }
+
+    @Test
+    void testListaNoNula() {
+
+        when(reservaRepository.findAll())
+                .thenReturn(List.of());
+
+        List<Reserva> lista = reservaService.listarTodas();
+
+        assertNotNull(lista);
+    }
+}

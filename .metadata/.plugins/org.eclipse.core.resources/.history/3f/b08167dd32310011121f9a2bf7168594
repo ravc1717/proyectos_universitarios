@@ -1,0 +1,23 @@
+package com.UFG.SistemaEventosUFG.controller;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+
+@Controller
+public class CertificadoController {
+
+    @GetMapping("/certificado")
+    public String mostrarCertificado(Model model) {
+
+        // Datos de ejemplo
+        model.addAttribute("nombre", "Luis Fernando Martínez López");
+        model.addAttribute("materia", "Programación Web con Spring Boot");
+        model.addAttribute("profesor", "Ing. Rodrigo Valdez");
+        model.addAttribute("horario", "Sábado 8:00 AM - 10:00 AM");
+        model.addAttribute("aula", "Laboratorio 3");
+        model.addAttribute("fecha", "05 de abril de 2026");
+
+        return "certificado";
+    }
+}

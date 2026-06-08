@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Factura</title>
+    <style>
+        table { width: 60%; border-collapse: collapse; margin: 20px auto; }
+        th, td { border: 1px solid #333; padding: 8px; text-align: left; }
+        th { background-color: #eee; }
+        h2 { text-align: center; }
+    </style>
+</head>
+<body>
+    <h2>Factura</h2>
+
+    <p><strong>Cliente:</strong> <span th:text="${factura.cliente.nombre}"></span></p>
+    <p><strong>Vendedor:</strong> <span th:text="${factura.vendedor.nombre}"></span></p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Descripción</th>
+                <th>Precio</th>
+                <th>Cantidad</th>
+                <th>Subtotal</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="detalle : ${factura.detalles}">
+                <td th:text="${detalle.arancel.descripcion}"></td>
+                <td th:text="${detalle.arancel.precio}"></td>
+                <td th:text="${detalle.cantidad}"></td>
+                <td th:text="${detalle.arancel.precio * detalle.cantidad}"></td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

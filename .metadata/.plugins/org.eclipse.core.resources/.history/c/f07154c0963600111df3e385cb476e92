@@ -1,0 +1,52 @@
+package com.UFG.SistemaEventosUFG.controller;
+
+import com.UFG.SistemaEventosUFG.repository.CategoriaEventoRepository;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.*;
+
+@Controller
+@RequestMapping("/categoriaevento") // 🔥 SU PROPIA RUTA
+public class CategoriaEventoController {
+
+    @Autowired
+    private CategoriaEventoRepository categoriaEventoRepository;
+
+    // LISTAR CATEGORIAS
+    @GetMapping
+    public String listar(Model model) {
+        model.addAttribute("categorias", categoriaEventoRepository.findAll());
+        return "categoriaevento/lista";
+    }
+
+    // FORMULARIO NUEVA CATEGORIA
+    @GetMapping("/nuevo")
+    public String nuevo(Model model) {
+        model.addAttribute("categoriaEvento", new CategoriaEvento());
+        return "categoriaevento/nuevo";
+    }
+
+    // GUARDAR CATEGORIA
+    @PostMapping("/guardar")
+    public String guardar(@ModelAttribute CategoriaEvento categoriaEvento) {
+        categoriaEventoRepository.save(categoriaEvento);
+        return "redirect:/categoriaevento";
+    }
+
+    // EDITAR CATEGORIA
+    @GetMapping("/editar/{id}")
+    public String editar(@PathVariable Long id, Model model) {
+        CategoriaEvento categoria = categoriaEventoRepository.findById(id).orElse(null);
+        model.addAttribute("categoriaEvento", categoria);
+        return "categoriaevento/nuevo";
+    }
+
+    // ELIMINAR CATEGORIA
+    @GetMapping("/eliminar/{id}")
+    public String eliminar(@PathVariable Long id) {
+        categoriaEventoRepository.deleteById(id);
+        return "redirect:/categoriaevento";
+    }
+}
